@@ -13,7 +13,7 @@
 <meta property="og:description" content="Cámaras 4K con visión nocturna que ves en vivo desde tu celular. Cotización gratis.">
 <meta property="og:image" content="https://blvckindustries1.github.io/VigiluxMex/img/casa-moderna.jpg">
 <link rel="icon" href="img/logo-v-navy.png">
-<meta name="claude:search" content="Landing page for Vigilux Security, a home and business security camera and alarm installer. A night-blue hero with a flashlight that follows the pointer and an alarm toggle, a family photo that opens on scroll, a night-vision comparison slider, a phone app mock-up whose buttons answer with notifications, a plan picker that swaps its photo and equipment list, and a WhatsApp quote form. Rounded panels on cool grey, night-navy bands, a warm sand band for the app, orange accents.">
+<meta name="claude:search" content="Landing page for Vigilux Security, a home and business security camera and alarm installer. A night-blue hero with a flashlight that follows the pointer and an alarm toggle, a 3D ring of seven service cards that turns on its own and by drag, a night-vision comparison slider, a phone app mock-up whose buttons answer with notifications, a plan picker that swaps its photo and equipment list, and a WhatsApp quote form. Rounded panels on cool grey, night-navy bands, a warm sand band for the app, orange accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +21,7 @@
    KIND service (people hire Vigilux to install cameras and alarms); main action "Cotizar gratis" everywhere it appears
    COLOUR cool grey ground #e3e6ed, paper panels, night navy #0a1230 for the hero and the dark bands, warm sand band for the app, navy #1d1a4a text (the logo), orange #ef8f4f the one accent
    TYPE Montserrat 500/600 (the logo's lettering) for titles + Inter for text
-   MOTION three places only: the hero enters once, the family photo opens with the scroll (the page's one moment), and every control answers the pointer */
+   MOTION three places only: the hero enters once, the seven service cards turn on a ring (the page's one moment), and every control answers the pointer */
 :root{--navy:#1d1a4a;--navy2:#454a6b;--mute:#5b6280;--ground:#e3e6ed;--paper:#f8f9fb;--surface:#eef1f6;--warm:#f2e6dc;--night:#0b1330;--orange:#ef8f4f;--em:#bf541b;--wa:#25d366;--gap:clamp(10px,1.6vw,22px);--px:clamp(20px,5vw,80px);--ease-out:cubic-bezier(.23,1,.32,1);--ease-enter:cubic-bezier(.22,1,.36,1);--ease-drawer:cubic-bezier(.32,.72,0,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px;scrollbar-color:#8b93ad transparent;accent-color:#ef8f4f}
@@ -172,19 +172,24 @@ main{padding:0 var(--gap) var(--gap);display:grid;gap:var(--gap)}
 .hint::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
 .hint.gone{opacity:0}
 @media(hover:hover) and (pointer:fine){.hlive:hover{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.1))}}
-/* the moment: a photo that opens as you scroll */
-.story{height:250vh;position:relative}
-.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;padding:86px 0 var(--gap)}
-.frame{position:relative;width:100%;height:100%;max-width:1320px;border-radius:38px;overflow:hidden;clip-path:inset(19% 20% round 38px);transform:translateY(7vh);will-change:transform,clip-path}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:55% 35%;transform:scale(1.15)}
-.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,48,.15),transparent 30%,transparent 55%,rgba(11,19,48,.45));pointer-events:none}
-.pinhead{position:absolute;z-index:2;top:96px;left:0;right:0;text-align:center;pointer-events:none}
-.live{position:absolute;z-index:2;top:22px;right:22px;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font:600 13px Inter;color:var(--navy)}
-.live i,.dot-live{flex:none;width:8px;height:8px;border-radius:50%;background:#ff453a}
-.say{position:absolute;z-index:2;left:24px;bottom:24px;width:min(480px,calc(100% - 48px));padding:26px 28px;border-radius:28px;opacity:0}
-.swap{display:grid}
-.sl{grid-area:1/1;font:500 clamp(28px,3.2vw,44px)/1.06 Montserrat,sans-serif;letter-spacing:-.03em;transition:opacity 450ms var(--ease-out),transform 450ms var(--ease-out),filter 450ms var(--ease-out)}
-.swap .off{opacity:0;transform:translateY(14px);filter:blur(6px)}
+.dot-live{flex:none;width:8px;height:8px;border-radius:50%;background:#ff453a}
+/* the moment: the seven service cards turn on a ring that bends at the edges like a wide lens.
+   The stage runs edge to edge inside the panel and paints the panel's own paper colour, so it has no seam. */
+.wcs{padding-bottom:clamp(28px,3vw,44px)}
+.wc{position:relative;margin:clamp(20px,2.4vw,32px) calc(-1*var(--px)) 0;height:clamp(460px,80vh,760px);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.wc.drag{cursor:grabbing}.wc.btn{cursor:pointer}
+.wc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wc:focus{outline:none}.wc:focus-visible{outline:2px solid var(--orange);outline-offset:-8px;border-radius:30px}
+.wc-sr{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wc-bar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.wc-b{flex:none;width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--navy);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(29,26,74,.08);transition:background-color 150ms ease,transform 160ms var(--ease-out);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wc-b:active{transform:scale(.94)}
+.wc-b svg{display:block}.wc-prev svg{transform:scaleX(-1)}
+.wc-dots{display:flex;gap:8px;padding:0 8px}
+.wc-dots i{width:7px;height:7px;border-radius:50%;background:var(--navy);opacity:.18;transition:opacity 200ms ease}
+.wc-dots i.on{opacity:.9}
+.wc-p{margin-left:4px}.wc-p svg[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){.wc-b:hover{background:#e2e7f0}}
 /* night vision */
 .cmp{position:relative;margin-top:48px;aspect-ratio:1600/1066;width:100%;max-width:calc(74vh * 1.5);margin-inline:auto;border-radius:30px;overflow:hidden;user-select:none;touch-action:pan-y;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.12)}
 .cmp .lay{position:absolute;inset:0;background:url(img/hogar-noche.jpg) center/cover}
@@ -337,8 +342,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
 .pk{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "opts" "photo";grid-template-rows:none}
 .pk-photo{height:auto;min-height:0;margin-top:24px;padding:62% 12px 12px}
 .kit{position:relative;left:auto;right:auto;bottom:auto}
-.pinhead{top:84px}
-.say{left:12px;bottom:12px;width:calc(100% - 24px);padding:20px 22px}
+.wc{height:auto;aspect-ratio:290/496;max-height:86svh}
 }
 @media(max-width:600px){
 .htext h1{font-size:clamp(36px,10vw,52px)}
@@ -350,25 +354,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 22px}
 .cmp{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px;border-radius:22px}
 .tag{top:10px;font-size:11px;padding:6px 10px}
 .det span{left:auto;right:-2px;font-size:11px}
-.frame img{object-position:30% 35%}
-.live{top:12px;right:12px}
 .phone{width:262px}
 .opt{padding:16px 14px 16px 18px}.opt b{font-size:18px}
 .kit{padding:18px 16px 8px}
 footer{flex-direction:column;align-items:flex-start}
 }
-/* reduced motion: nothing travels; the family photo stands open */
+/* reduced motion: nothing travels; the service cards cross-fade and never turn on their own */
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important}
-.story{height:auto}
-.pin{position:relative;height:auto;display:block;padding:0}
-.pinhead{position:static;padding:clamp(48px,6vw,80px) 0 28px}
-.frame{height:min(80svh,760px);clip-path:none;transform:none}
-.frame img{transform:none}
-.say{opacity:1}
-.swap .off{transform:none;filter:none}
-.sl{transition:opacity .3s ease}
 .notif,.notif.on{transform:none;transition:opacity .2s ease}.notif{opacity:0}.notif.on{opacity:1}
 .pk-photo img{filter:none;transform:none;transition:opacity .2s ease}
 .dbtn i svg,.dpill i svg,.tlink svg{transition:none}
@@ -386,7 +380,7 @@ html{scroll-behavior:auto}
 
 <nav id="nav" class="lg-l" aria-label="Principal">
   <a class="hlogo" href="#top"><img src="img/logo-v-navy.png" alt="">VIGILUX</a>
-  <div class="links"><a href="#familia">Familia</a><a href="#vision">Visión nocturna</a><a href="#app">App</a><a href="#plan">Planes</a></div>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#vision">Visión nocturna</a><a href="#app">App</a><a href="#plan">Planes</a></div>
   <a class="dpill hcta" href="#contacto">Cotizar gratis<i><svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></i></a>
 </nav>
 
@@ -397,7 +391,7 @@ html{scroll-behavior:auto}
     <div class="grade"></div><div class="tint"></div>
     <div class="hbar">
       <a class="hlogo" href="#top"><img src="img/logo-v.png" alt="">VIGILUX</a>
-      <nav class="links lg" aria-label="Secciones"><a href="#familia">Familia</a><a href="#vision">Visión nocturna</a><a href="#app">App</a><a href="#plan">Planes</a></nav>
+      <nav class="links lg" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#vision">Visión nocturna</a><a href="#app">App</a><a href="#plan">Planes</a></nav>
       <div class="hright"><a class="dpill hcta" href="#contacto">Cotizar gratis<i><svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></i></a></div>
     </div>
     <div class="htext">
@@ -411,14 +405,30 @@ html{scroll-behavior:auto}
 </header>
 
 <main id="main">
-<section class="story" id="familia" aria-labelledby="famH">
-  <div class="pin" id="pin">
-    <div class="pinhead"><h2 class="h2" id="famH">Lo que <em>más importa.</em></h2></div>
-    <div class="frame">
-      <img src="img/papa-bebe-xl.jpg" alt="Papá besando a su bebé">
-      <span class="live frost"><i></i>Entrada · En vivo</span>
-      <div class="say frost"><div class="swap"><p class="sl" id="s1">Ellos son la razón.</p><p class="sl off" id="s2">Nosotros, <em>su tranquilidad.</em></p></div></div>
-    </div>
+<section class="panel wcs" id="servicios" aria-labelledby="srvH">
+  <div class="c">
+    <h2 class="h2" id="srvH">Lo que hacemos <em>por ti.</em></h2>
+    <p class="lead">Desliza para ver cada servicio.</p>
+  </div>
+  <div class="wc" id="wc" role="region" aria-roledescription="carrusel" aria-label="Servicios de Vigilux. Usa las flechas para cambiar de tarjeta." tabindex="0">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wc-imgs" hidden><img src="img/wc-casa.jpg" alt="" fetchpriority="low" decoding="async"><img src="img/wc-todo-incluido.jpg" alt="" fetchpriority="low" decoding="async"><img src="img/wc-negocio.jpg" alt="" fetchpriority="low" decoding="async"><img src="img/wc-hikvision.jpg" alt="" fetchpriority="low" decoding="async"><img src="img/wc-servicios.jpg" alt="" fetchpriority="low" decoding="async"><img src="img/wc-proceso.jpg" alt="" fetchpriority="low" decoding="async"><img src="img/wc-cotiza.jpg" alt="" fetchpriority="low" decoding="async"></div>
+    <ul class="wc-sr">
+      <li>Casa: tu casa, siempre a la vista. Instalamos tu sistema completo y lo dejamos funcionando en tu celular.</li>
+      <li>Casa: todo incluido, llave en mano. Cámaras HiLook o Hikvision, grabador y disco duro, instalación y configuración, app en tu celular y garantía de 60 días. El precio varía según cantidad de cámaras, equipo, instalación, cableado y almacenamiento. <a href="#contacto" tabindex="-1">Cotiza tu casa</a></li>
+      <li>Negocio: tu negocio, protegido 24/7. Vigila caja, accesos, bodega y estacionamiento desde donde estés.</li>
+      <li>Negocio: equipo profesional Hikvision. Cámaras de alta definición, grabador y disco duro, acceso remoto para dueños y encargados, instalación limpia y ordenada, garantía de 60 días. <a href="#contacto" tabindex="-1">Cotiza tu negocio</a></li>
+      <li>Y también: cerca eléctrica, instalaciones eléctricas, automatización del hogar, mantenimiento y ampliación de sistemas.</li>
+      <li>Cómo trabajamos: tu sistema listo en 4 pasos. Uno, cuéntanos qué necesitas. Dos, visita y diagnóstico. Tres, cotización todo incluido. Cuatro, instalación, app y garantía de 60 días.</li>
+      <li>Cotiza en minutos. Mándanos por WhatsApp el tipo de propiedad, cuántas cámaras más o menos, interior o exterior, si quieres audio, si quieres verlas en tu celular y tu zona. <a href="https://wa.me/522298515460" target="_blank" rel="noopener" tabindex="-1">Escríbenos al 229 851 5460</a></li>
+    </ul>
+    <p class="wc-sr" id="wcLive" aria-live="polite"></p>
+  </div>
+  <div class="wc-bar">
+    <button class="wc-b wc-prev" type="button" id="wcPrev" aria-label="Tarjeta anterior"><svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <span class="wc-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <button class="wc-b" type="button" id="wcNext" aria-label="Siguiente tarjeta"><svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="wc-b wc-p" type="button" id="wcPause" aria-label="Pausar el carrusel"><svg class="wc-i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg><svg class="wc-i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" hidden><path d="M4 2.6v8.8a.8.8 0 0 0 1.2.7l7-4.4a.8.8 0 0 0 0-1.4l-7-4.4A.8.8 0 0 0 4 2.6z" fill="currentColor"/></svg></button>
   </div>
 </section>
 
@@ -569,20 +579,254 @@ const start=()=>{if(!root.classList.contains('m-enter'))return;let top=null,line
   setTimeout(()=>root.classList.remove('m-enter','m-go'),base+1400)};
 Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,400))]).then(start);}
 
-/* top bar after the hero; the family photo opens with the scroll */
-const nav=$('nav'),hero=$('top'),story=$('familia'),pin=$('pin'),s1=$('s1'),s2=$('s2');
-const frame=pin.querySelector('.frame'),fImg=frame.querySelector('img'),fLive=frame.querySelector('.live'),fSay=frame.querySelector('.say'),pHead=pin.querySelector('.pinhead'),narrow=matchMedia('(max-width:860px)');
-const story3=p=>{const q=1-p,W=frame.offsetWidth,H=frame.offsetHeight,ix=q*(narrow.matches?.06:.2)*W,iy=q*(narrow.matches?.17:.19)*H;frame.style.clipPath=`inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px round 38px)`;frame.style.transform=`translateY(${(q*7).toFixed(2)}vh)`;fImg.style.transform=`scale(${(1.15-.15*p).toFixed(3)})`;fLive.style.transform=`translate(${(-ix).toFixed(1)}px,${iy.toFixed(1)}px)`;fSay.style.transform=`translate(${ix.toFixed(1)}px,${(-iy+q*30).toFixed(1)}px)`;fSay.style.opacity=Math.max(0,p*2-.6).toFixed(3);pHead.style.transform=`translateY(${(-30*p).toFixed(1)}px)`;pHead.style.opacity=Math.max(0,1-p*2.5).toFixed(3)};
+/* top bar after the hero */
+const nav=$('nav'),hero=$('top');
 let ticking=false;
-const onScroll=()=>{ticking=false;const y=scrollY,vh=innerHeight;
-  nav.classList.toggle('show',y>hero.offsetHeight-90);
-  if(reduce)return;
-  const r=story.getBoundingClientRect(),total=Math.max(1,r.height-vh),raw=Math.min(1,Math.max(0,-r.top/total));
-  story3(Math.min(1,raw/.55));
-  const late=raw>.68;s1.classList.toggle('off',late);s2.classList.toggle('off',!late)};
+const onScroll=()=>{ticking=false;nav.classList.toggle('show',scrollY>hero.offsetHeight-90)};
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);onScroll();
-if(reduce){s1.classList.add('off');s2.classList.remove('off')}
+
+/* services ring: the seven Vigilux cards turn on a ring that bends at its edges like a wide lens.
+   Adapted to plain JS from Warp Carousel by Louis Studios (studios.lou15.com): its ring geometry, spin curve
+   and lens shader are kept; the cards are the client's own images, taller (256 by 376) with a rounder corner.
+   WebGL2, with a 2D canvas when that is missing. It turns one card every 6 s, stops while the pointer rests on
+   it, while a keyboard is on it or after Pausar, and never on its own under reduced motion (it cross-fades). */
+(()=>{
+const wrap=$('wc');if(!wrap)return;
+const sec=wrap.closest('section'),live=$('wcLive'),dots=[...sec.querySelectorAll('.wc-dots i')],pauseB=$('wcPause');
+/* one entry per image in .wc-imgs, in order; hit is the button drawn on the card (left, top, right, bottom, 0..1) */
+const CARDS=[
+{glow:'#9fb2e0',name:'Tu casa, siempre a la vista'},
+{glow:'#e8ad62',name:'Todo incluido, llave en mano',hit:[.3,.895,.79,.99],go:'Casa'},
+{glow:'#ef8f4f',name:'Tu negocio, protegido 24/7'},
+{glow:'#e8ad62',name:'Equipo profesional Hikvision',hit:[.115,.875,.6,.968],go:'Negocio'},
+{glow:'#9fb2e0',name:'Y también: cerca eléctrica, instalaciones eléctricas, automatización del hogar y mantenimiento'},
+{glow:'#e8ad62',name:'Tu sistema listo en 4 pasos'},
+{glow:'#ef8f4f',name:'Cotiza en minutos por WhatsApp',hit:[.17,.81,.84,.905],go:'wa'}];
+const N=CARDS.length,CW=256,CH=376,CR=18,F=734.103,SH=CH+120,GH=CH/2+128,GAP=6;
+const G={qA:.46401,XLA:165.774,zA:35.354,psiA:1.44638,a1:1.31454,a2:1.10948,qB:.74999,XB:204.525,ZB:355.405,bB:.69311,bE:.04614,vC:203.134,aC:229.26,kB:.01087,bP:.99129,qPR:1.01828,bPL:1.0092,qPL:1.07139};
+const mod=(a,n)=>((a%n)+n)%n,perf=()=>performance.now()/1000,hex=c=>{const n=parseInt(c.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]};
+/* pose of a card at ring offset q (0 front, +1 right): centre x, depth, yaw */
+const poseAt=q0=>{let q=q0;if(Math.abs(q)<1)q-=G.kB*Math.sin(Math.PI*q)**2;const s=q<0?-1:1,a=Math.abs(q),half=CW/2;
+  if(a<=G.qA){const t=a/G.qA,xl=-half+(G.XLA+half)*Math.pow(t,G.a1),zl=G.zA*t**4,psi=G.psiA*Math.pow(t,G.a2);return[s*(xl+half*Math.cos(psi)),zl+half*Math.sin(psi),s*psi]}
+  const dXL=(G.XLA+half)*G.a1/G.qA,dZL=G.zA*4/G.qA,dps=G.psiA*G.a2/G.qA;let Hx,Hz;
+  if(a<=G.qB){const L=G.qB-G.qA,t=(a-G.qA)/L,hx=G.XLA+CW*Math.cos(G.psiA),hz=G.zA+CW*Math.sin(G.psiA),dhx=dXL-CW*Math.sin(G.psiA)*dps,dhz=dZL+CW*Math.cos(G.psiA)*dps,
+    h00=2*t**3-3*t**2+1,h10=t**3-2*t**2+t,h01=-2*t**3+3*t**2,h11=t**3-t**2;
+    Hx=h00*hx+h10*L*dhx*G.bB+h01*G.XB+h11*L*G.vC*G.bE;Hz=h00*hz+h10*L*dhz*G.bB+h01*G.ZB}
+  else{const d=a-G.qB;Hx=G.XB+G.vC*d+G.aC*d*d;Hz=G.ZB}
+  const qP=s<0?G.qPL:G.qPR,bP=s<0?G.bPL:G.bP,LP=qP-G.qA,tp=Math.min(1,(a-G.qA)/LP),
+    psi=(2*tp**3-3*tp**2+1)*G.psiA+(tp**3-2*tp**2+tp)*LP*dps*bP+(-2*tp**3+3*tp**2)*Math.PI;
+  return[s*(Hx-half*Math.cos(psi)),Hz-half*Math.sin(psi),s*psi]};
+/* spin curve over one step, in reference frames (30 fps) */
+const TK=[0,3,6,8,10,11,12,13,14,16,18,21,25,30,36,45,55,70,88,110],TB=[0,.02175,.12069,.22549,.35493,.43254,.51436,.5952,.6751,.83199,.9709,1.12669,1.27958,1.40975,1.53561,1.68385,1.79183,1.89191,1.95233,2];
+const DRIFT=0,REST=81.828,STEP=110; /* the reference rests 0.065 of a card past centre; these cards are read, so they stop square */
+const SL=(()=>{const n=TK.length,h=TK.slice(1).map((x,i)=>x-TK[i]),dl=h.map((hi,i)=>(TB[i+1]-TB[i])/hi),d=new Array(n).fill(0);
+  for(let k=1;k<n-1;k++){if(dl[k-1]*dl[k]<=0)d[k]=0;else{const w1=2*h[k]+h[k-1],w2=h[k]+2*h[k-1];d[k]=(w1+w2)/(w1/dl[k-1]+w2/dl[k])}}
+  const v=(dl[0]+dl[n-2])/2;d[0]=v;d[n-1]=v;return d})();
+const spin=f=>{if(f<=0)return 0;if(f>=STEP)return 1;let i=0;while(i<TK.length-2&&f>TK[i+1])i++;const h=TK[i+1]-TK[i],t=(f-TK[i])/h;
+  return((2*t**3-3*t**2+1)*TB[i]+(t**3-2*t**2+t)*h*SL[i]+(-2*t**3+3*t**2)*TB[i+1]+(t**3-t**2)*h*SL[i+1])/2};
+const spinN=(f,n)=>{if(n<=STEP+.5)return spin(f*STEP/Math.max(1,n));if(f<=80)return spin(f);return spin(80+(f-80)*(STEP-80)/(n-80))};
+/* the glow a card casts on the bands above and below the ring: [centre u, half width, strength] */
+const glowShape=([px,pz,ps])=>{const c=Math.cos(ps),sn=Math.sin(ps);if(c<=.02)return[0,1,0];const A=px,B=F+pz,tNear=B-.5*CW*Math.abs(sn);let m=0,mx=0,mxx=0;
+  for(let u=-360;u<=360;u+=3){const h=Math.exp(-((Math.abs(u-9)/138)**4));if(h<.003)continue;const k=u/1.8/F,den=sn*k-c;if(Math.abs(den)<1e-4)continue;
+    const s=(A-B*k)/den,t=B+s*sn;if(t<4||k*t*sn-t*c>=0)continue;const dsdk=(B*c-A*sn)/(den*den),soft=Math.min(Math.abs(dsdk/F)*2.2,40)+.5,
+      cov=Math.max(0,Math.min(1,(CW*.5-Math.abs(s))/soft+.5));if(cov<=0)continue;
+    const near=Math.min(1,F/t),rel=Math.exp(-((Math.max(t-tNear,0)/36)**1.5)),w=cov*near*near*rel*c*h;m+=w;mx+=w*u;mxx+=w*u*u}
+  if(m<.5)return[0,1,0];const mu=mx/m,sd=Math.sqrt(Math.max(1,mxx/m-mu*mu)),r=Math.max(6,sd/.581);return[mu,r,m*3/(1.813*r)]};
+const FRAG=`#version 300 es
+precision highp float;precision highp sampler2DArray;
+uniform sampler2DArray uTex;uniform vec2 uRes;uniform float uUnit;uniform vec4 uPose[8];uniform vec3 uGlowCol[8];uniform vec3 uGlowShape[8];uniform vec3 uBg;uniform float uWarp;uniform float uMix;
+out vec4 outColor;
+const float F=${F.toFixed(2)};const float CW=${CW.toFixed(1)};const float CH=${CH.toFixed(1)};const float CR=${CR.toFixed(1)};const float GH=${GH.toFixed(1)};
+float lensH(float a){
+  if(a<=232.0)return a;
+  float k[9]=float[9](232.0,238.0,245.0,253.0,262.0,275.0,295.0,325.0,360.0);
+  float d[9]=float[9](1.1759,1.0671,1.0156,1.0965,0.6487,0.2700,-0.1991,-0.4782,-0.0318);
+  float s=232.0;
+  for(int i=0;i<8;i++){if(a<=k[i])break;float x=min(a,k[i+1]);float t=(x-k[i])/(k[i+1]-k[i]);s+=(x-k[i])*mix(1.0,mix(d[i],d[i+1],t*0.5),uWarp);}
+  if(a>360.0)s+=(a-360.0)*mix(1.0,d[8],uWarp);
+  return s;}
+float lensS(float a){float t=clamp((a-262.0)/93.0,0.0,2.0);return 1.0+uWarp*(0.42*pow(t,1.5)+0.045*smoothstep(320.0,360.0,a));}
+float sdRound(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.0)+length(max(q,0.0))-r;}
+vec4 shadeCard(vec4 pose,vec2 ps,float fx,float fy,out float depth){
+  depth=1e9;if(pose.w<0.0)return vec4(0.0);
+  float k=ps.x/F;float c=cos(pose.z),sn=sin(pose.z);float den=sn*k-c;if(abs(den)<1e-5)return vec4(0.0);
+  float A=pose.x,B=F+pose.y;float s=(A-B*k)/den;float t=B+s*sn;if(t<4.0)return vec4(0.0);
+  float y=t*ps.y/F;float dsdk=(B*c-A*sn)/(den*den);float fs=min(abs(dsdk/F)*fx,48.0);float fyc=min(t/F*fy,48.0);
+  vec2 p=vec2(s,y);float d=sdRound(p,vec2(CW,CH)*0.5,CR);vec2 q=abs(p)-vec2(CW,CH)*0.5+CR;
+  vec2 n=q.x>q.y?vec2(1.0,0.0):vec2(0.0,1.0);if(q.x>0.0&&q.y>0.0)n=normalize(q);
+  float fp=length(vec2(fs*n.x,fyc*n.y))+1e-4;if(d>fp)return vec4(0.0);
+  float cov=clamp(0.5-d/fp,0.0,1.0);if(cov<=0.0)return vec4(0.0);
+  vec2 uv=vec2(s/CW+0.5,0.5-y/CH);
+  if(den>0.0)uv.x=1.0-uv.x; /* a card seen from behind shows its print the right way round, as if printed on both sides */
+  vec4 tex=textureGrad(uTex,vec3(uv,pose.w),vec2(fs/CW,0.0),vec2(0.0,fyc/CH));
+  depth=t;return vec4(tex.rgb,1.0)*cov;}
+vec4 scene(vec2 ps,float fx,float fy,int base){
+  vec4 col[4];float dep[4];
+  for(int i=0;i<4;i++)col[i]=shadeCard(uPose[base+i],ps,fx,fy,dep[i]);
+  for(int i=0;i<3;i++)for(int j=0;j<3;j++)if(j<3-i&&dep[j]>dep[j+1]){float td=dep[j];dep[j]=dep[j+1];dep[j+1]=td;vec4 tc=col[j];col[j]=col[j+1];col[j+1]=tc;}
+  vec4 acc=vec4(0.0);for(int i=0;i<4;i++)acc+=(1.0-acc.a)*col[i];return acc;}
+vec4 glowAt(vec2 pu,float halfH,int base){
+  vec4 sum=vec4(0.0);float gH=min(halfH,GH);
+  float dy=min(abs((gH-11.0)-pu.y),abs(pu.y+(gH-12.0)));if(dy>40.0)return sum;
+  float edge=smoothstep(0.0,18.0,halfH-abs(pu.y)); /* the panel goes on past the stage, so the bands fade out before its edge */
+  for(int i=0;i<4;i++){vec3 sh=uGlowShape[base+i];if(sh.z<=0.0)continue;
+    float E=exp(-pow(abs(pu.x-sh.x)/sh.y,4.0));if(E<0.002)continue;
+    float v=exp(-pow(dy/(18.5*(0.45+0.55*sqrt(E))),3.0));float w=sh.z*E*v*edge;sum+=vec4(uGlowCol[base+i]*w,w);}
+  return sum;}
+vec3 stage(vec2 pu,float halfH,int base){
+  vec4 g=glowAt(pu,halfH,base);if(g.a<=0.0)return uBg;
+  float I=clamp(g.a,0.0,1.0);vec3 drop=uBg-g.rgb/g.a;return uBg-drop*pow(vec3(I),vec3(0.8,1.6,1.0));}
+vec3 render(vec2 pu,float halfH,int base){
+  float au=min(abs(pu.x),360.0);float px=1.0/uUnit;vec3 bg=stage(pu,halfH,base);
+  if(au<236.0||uWarp<=0.0){vec4 c=scene(pu,px,px,base);return c.rgb+(1.0-c.a)*bg;}
+  float e=0.064*uWarp*smoothstep(275.0,360.0,au);float S0=lensS(au);float sg=pu.x<0.0?-1.0:1.0;
+  float blur=1.0+30.0*pow(smoothstep(240.0,340.0,au),1.5)*uWarp;float fyb=1.0+15.0*smoothstep(280.0,352.0,au)*uWarp;
+  float gain=1.0+0.17*smoothstep(285.0,350.0,au)*uWarp;vec3 acc;
+  for(int ch=0;ch<3;ch++){
+    float off=uWarp*(ch==0?-20.92:(ch==1?0.0:11.91));
+    float h=lensH(au)+off*smoothstep(289.8,344.9,au);float h0=lensH(au-0.5)+off*smoothstep(289.8,344.9,au-0.5);float h1=lensH(au+0.5)+off*smoothstep(289.8,344.9,au+0.5);
+    float fx=px*max(abs(h1-h0),0.02)*blur;float S=S0*(ch==0?1.0+e:(ch==1?1.0:1.0-e));
+    vec4 c=scene(vec2(sg*h,pu.y/S),fx,px/S*fyb,base);c.rgb=min(c.rgb*gain,vec3(c.a));acc[ch]=(c.rgb+(1.0-c.a)*bg)[ch];}
+  return acc;}
+void main(){
+  vec2 pu=(gl_FragCoord.xy-0.5*uRes)/uUnit;float halfH=0.5*uRes.y/uUnit;
+  vec3 col=render(pu,halfH,0);if(uMix>0.0)col=mix(col,render(pu,halfH,4),uMix);
+  outColor=vec4(col,1.0);}`;
+const createGL=cv=>{const gl=cv.getContext('webgl2',{antialias:false,alpha:false,premultipliedAlpha:false,preserveDrawingBuffer:false});if(!gl)return null;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s};
+  const vs=sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 aPos;void main(){gl_Position=vec4(aPos,0.0,1.0);}'),fs=sh(gl.FRAGMENT_SHADER,FRAG);if(!vs||!fs)return null;
+  const prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.bindAttribLocation(prog,0,'aPos');gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(prog));return null}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const loc={};for(const n of['uTex','uRes','uUnit','uPose','uGlowCol','uGlowShape','uBg','uWarp','uMix'])loc[n]=gl.getUniformLocation(prog,n);
+  return{gl,prog,tex:gl.createTexture(),loc,aniso:gl.getExtension('EXT_texture_filter_anisotropic')}};
+const uploadCards=(st,cvs)=>{const{gl,tex}=st,w=cvs[0].width,h=cvs[0].height,T=gl.TEXTURE_2D_ARRAY;gl.bindTexture(T,tex);
+  gl.texImage3D(T,0,gl.RGBA8,w,h,cvs.length,0,gl.RGBA,gl.UNSIGNED_BYTE,null);cvs.forEach((c,i)=>gl.texSubImage3D(T,0,0,0,i,w,h,1,gl.RGBA,gl.UNSIGNED_BYTE,c));
+  gl.generateMipmap(T);gl.texParameteri(T,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(T,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(T,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(T,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(st.aniso)gl.texParameterf(T,st.aniso.TEXTURE_MAX_ANISOTROPY_EXT,8)};
+/* 2D fallback: each card drawn in 32 affine strips, no lens */
+const drawFallback=(ctx,w,h,unit,poses,cvs,bgCss,glows)=>{ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=bgCss;ctx.fillRect(0,0,w,h);
+  const gH=Math.min(h/2/unit,GH);
+  for(const p of poses){if(p.layer<0)continue;const[mu,r,amp]=glowShape(p.pose),a=Math.min(1,amp)*.9;if(a<.01)continue;const rx=r*1.35*unit,rgb=glows[p.layer].join(', ');
+    for(const yy of[h/2-(gH-11)*unit,h/2+(gH-12)*unit]){ctx.save();ctx.translate(w/2+mu*unit,yy);ctx.scale(1,20*unit/rx);const rg=ctx.createRadialGradient(0,0,0,0,0,rx);
+      rg.addColorStop(0,`rgba(${rgb}, ${a})`);rg.addColorStop(.55,`rgba(${rgb}, ${a*.55})`);rg.addColorStop(1,`rgba(${rgb}, 0)`);ctx.fillStyle=rg;ctx.fillRect(-rx,-rx,rx*2,rx*2);ctx.restore()}}
+  const proj=(X,Zb,Y)=>{const D=F+Zb;return[w/2+X*F/D*unit,h/2-Y*F/D*unit]};
+  const items=poses.filter(p=>p.layer>=0).sort((a,b)=>b.pose[1]-a.pose[1]),strips=32,eps=1.5/Math.max(unit,.25),half=CW/2;
+  const edgeY=sv=>{const dx=Math.abs(sv)-(half-CR);if(dx<=0)return CH/2;return CH/2-CR+Math.sqrt(Math.max(0,CR*CR-Math.min(dx,CR)**2))};
+  for(const it of items){const[cx,zb,psi]=it.pose,back=Math.sin(psi)*cx/(F+zb)-Math.cos(psi)>0,cv=(back?cardsM:cvs)[it.layer];if(!cv)continue;const tpu=cv.width/CW,cs=Math.cos(psi),sn=Math.sin(psi),at=(sv,y)=>proj(cx+sv*cs,zb+sv*sn,y);
+    for(let i=0;i<strips;i++){const s0=-half+CW*i/strips-(i>0?eps:0),s1=-half+CW*(i+1)/strips+(i<strips-1?eps:0);if(F+zb+s0*sn<10||F+zb+s1*sn<10)continue;
+      const n=Math.abs(s0)>half-CR-1||Math.abs(s1)>half-CR-1?6:1;ctx.save();ctx.beginPath();
+      for(let k=0;k<=n;k++){const sv=Math.max(-half,Math.min(half,s0+(s1-s0)*k/n)),pt=at(sv,edgeY(sv));if(k===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1])}
+      for(let k=n;k>=0;k--){const sv=Math.max(-half,Math.min(half,s0+(s1-s0)*k/n)),pt=at(sv,-edgeY(sv));ctx.lineTo(pt[0],pt[1])}
+      ctx.closePath();ctx.clip();
+      const sm=(s0+s1)/2,tl=at(s0,CH/2),tr=at(s1,CH/2),mt=at(sm,CH/2),mb=at(sm,-CH/2),sx0=(s0+half)*tpu,sw=(s1-s0)*tpu,ov=1.025,
+        a=(tr[0]-tl[0])/sw,b=(tr[1]-tl[1])/sw,c=(mb[0]-mt[0])/cv.height*ov,d=(mb[1]-mt[1])/cv.height*ov,smx=(sm+half)*tpu,
+        ox=(mt[0]+mb[0])/2-a*smx-c*(cv.height/2),oy=(mt[1]+mb[1])/2-b*smx-d*(cv.height/2);
+      ctx.setTransform(a,b,c,d,ox,oy);const x0=Math.max(0,sx0-1),x1=Math.min(cv.width,sx0+sw+1);ctx.drawImage(cv,x0,0,x1-x0,cv.height,x0,0,x1-x0,cv.height);ctx.restore()}}};
+
+const L={P:0,from:0,to:0,t0:0,n:STEP,v:0,mode:'rest',nextAuto:Infinity,fadeFrom:0,fadeT0:0,dragX:0,dragP:0,downX:0,downT:0,moved:false,lastT:0,visible:false,hiddenAt:0,pre:null};
+let cur=0,booted=false,raf=0,tm=0,cv=wrap.querySelector('canvas'),gls=null,ctx2d=null,cards=[],cardsM=[],imgs=[],texW=0,W=0,H=0,unit=1,dpr=1,curSet=[];
+let paused=reduce,hover=false,keyIn=false;
+const bg=((getComputedStyle(sec).backgroundColor.match(/\d+(\.\d+)?/g))||[248,249,251]).slice(0,3).map(Number),bgCss=`rgb(${bg.join(',')})`,glowCols=CARDS.map(c=>hex(c.glow));
+const autoOn=()=>!paused&&!hover&&!keyIn;
+const sync=auto=>{const i=mod(cur,N);dots.forEach((d,k)=>d.classList.toggle('on',k===i));live.setAttribute('aria-live',auto?'off':'polite');live.textContent=`Tarjeta ${i+1} de ${N}: ${CARDS[i].name}`};
+const paintCard=(c,i)=>{const x=c.getContext('2d'),w=c.width,h=c.height,im=imgs[i];x.fillStyle='#15171f';x.fillRect(0,0,w,h);
+  if(im&&im.complete&&im.naturalWidth){const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),dw=im.naturalWidth*s,dh=im.naturalHeight*s;x.imageSmoothingQuality='high';x.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh)}
+  /* the 2D fallback draws a mirrored copy for a card seen from behind */
+  const m=cardsM[i]&&cardsM[i].width===w?cardsM[i]:(cardsM[i]=document.createElement('canvas'));m.width=w;m.height=h;const mx=m.getContext('2d');mx.setTransform(-1,0,0,1,w,0);mx.drawImage(c,0,0)};
+const toFallback=()=>{if(gls){const lose=gls.gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext()}gls=null;const n=document.createElement('canvas');n.setAttribute('aria-hidden','true');cv.replaceWith(n);cv=n;ctx2d=cv.getContext('2d');W=H=0;resize()};
+const upload=()=>{if(!gls)return;try{uploadCards(gls,cards)}catch(err){toFallback()}};
+const paintAll=w=>{texW=w;const h=Math.round(w*CH/CW);cards=CARDS.map((c,i)=>{const k=document.createElement('canvas');k.width=w;k.height=h;paintCard(k,i);return k});upload()};
+const resize=()=>{const r=wrap.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);const area=r.width*r.height*dpr*dpr;if(area>2.6e6)dpr*=Math.sqrt(2.6e6/area);
+  W=Math.max(2,Math.round(r.width*dpr));H=Math.max(2,Math.round(r.height*dpr));if(cv.width!==W)cv.width=W;if(cv.height!==H)cv.height=H;
+  /* wide screens show the whole 720-unit stage with the lens edges; phones zoom in on the front card */
+  const span=Math.min(720,Math.max(290,r.width*.55));unit=Math.min(W/span,H/SH);
+  const want=Math.min(640,Math.max(256,Math.ceil(CW*unit/64)*64));if(want!==texW)paintAll(want)};
+const progressAt=now=>{
+  if(L.mode==='spin'){const f=(now-L.t0)*30;L.P=L.from+(L.to-L.from)*spinN(f,L.n);if(f>=L.n)L.mode='rest'}
+  else if(L.mode==='spring'){const dt=Math.min(.034,Math.max(0,now-L.lastT));L.lastT=now;for(let i=0;i<4;i++){const acc=-60*(L.P-L.to)-13*L.v;L.v+=acc*dt/4;L.P+=L.v*dt/4}
+    if(Math.abs(L.P-L.to)<4e-4&&Math.abs(L.v)<3e-3){L.P=L.to;L.v=0;L.mode='rest'}}
+  else if(L.mode==='fade'){const m=Math.min(1,(now-L.fadeT0)/.45);if(m>=1)L.mode='rest';return{P:L.P,Pb:L.fadeFrom,mix:1-m*m*(3-2*m)}}
+  return{P:L.P,Pb:0,mix:0}};
+const poseSet=P=>Array.from({length:N},(_,c)=>({c,q:mod(c-P+N/2,N)-N/2})).sort((a,b)=>Math.abs(a.q)-Math.abs(b.q)).slice(0,4)
+  .map(({c,q})=>Math.abs(q)>2.05?{pose:[0,0,0],layer:-1}:{pose:poseAt(q),layer:c});
+const poseArr=new Float32Array(32),glowArr=new Float32Array(24),shapeArr=new Float32Array(24);
+const fill=(set,off)=>set.forEach((s,i)=>{const j=off+i,gc=s.layer>=0?glowCols[s.layer]:[255,255,255],gs=s.layer>=0?glowShape(s.pose):[0,1,0];
+  poseArr.set([s.pose[0],s.pose[1],s.pose[2],s.layer],j*4);glowArr.set([gc[0]/255,gc[1]/255,gc[2]/255],j*3);shapeArr.set(gs,j*3)});
+const draw=now=>{const{P,Pb,mix}=progressAt(now),A=poseSet(P);curSet=A;
+  if(gls){const{gl,prog,loc}=gls;gl.viewport(0,0,W,H);gl.useProgram(prog);fill(A,0);if(mix>0)fill(poseSet(Pb),4);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D_ARRAY,gls.tex);gl.uniform1i(loc.uTex,0);gl.uniform2f(loc.uRes,W,H);gl.uniform1f(loc.uUnit,unit);
+    gl.uniform4fv(loc.uPose,poseArr);gl.uniform3fv(loc.uGlowCol,glowArr);gl.uniform3fv(loc.uGlowShape,shapeArr);gl.uniform3f(loc.uBg,bg[0]/255,bg[1]/255,bg[2]/255);
+    gl.uniform1f(loc.uWarp,1);gl.uniform1f(loc.uMix,mix);gl.drawArrays(gl.TRIANGLES,0,3)}
+  else if(ctx2d){drawFallback(ctx2d,W,H,unit,A,cards,bgCss,glowCols);if(mix>0){ctx2d.globalAlpha=mix;drawFallback(ctx2d,W,H,unit,poseSet(Pb),cards,bgCss,glowCols);ctx2d.globalAlpha=1}}};
+const loop=()=>{raf=0;if(!L.visible)return;const now=perf();
+  if(autoOn()&&L.mode!=='drag'&&L.mode!=='spring'&&now>=L.nextAuto){L.nextAuto=Math.max(L.nextAuto+GAP,now+GAP*.5);goTo(cur+1,true)}
+  draw(now);
+  if(L.mode!=='rest'){if(!raf)raf=requestAnimationFrame(loop)}
+  else if(autoOn()&&isFinite(L.nextAuto)){clearTimeout(tm);tm=setTimeout(kick,Math.max(0,(L.nextAuto-now)*1000)+4)}};
+const kick=()=>{if(!raf&&booted&&L.visible){clearTimeout(tm);raf=requestAnimationFrame(loop)}};
+/* a change of card spins the ring (a cross-fade under reduced motion). The ring always heads for cur itself,
+   so quick repeated presses add up and the front card never drifts from the dots. */
+const goTo=(next,auto)=>{if(next===cur)return;cur=next;const now=perf();
+  if(reduce){L.fadeFrom=L.P;L.P=cur;L.mode='fade';L.fadeT0=now}
+  /* the reference's 110-frame turn squeezed into 60 frames (2 s): the whip is the same shape, and the card
+     then rests square to be read instead of creeping until the next turn */
+  else{L.from=L.P;L.to=cur+DRIFT;L.t0=now;L.n=60;L.mode='spin'}
+  if(!auto)L.nextAuto=now+GAP;sync(auto);kick()};
+const setVisible=vis=>{const now=perf();if(vis===L.visible)return;if(!vis)L.hiddenAt=now;else{const dt=now-L.hiddenAt;L.t0+=dt;L.fadeT0+=dt;L.nextAuto+=dt;L.lastT=now}L.visible=vis;if(vis)kick()};
+/* where a pointer lands on the front card, in its own 0..1 coordinates, so the buttons drawn on the cards work */
+const cssUnit=()=>unit/dpr;
+const uAt=x=>{const r=wrap.getBoundingClientRect();return(x-r.left-r.width/2)/cssUnit()};
+const btnAt=(x,y)=>{const r=wrap.getBoundingClientRect(),uc=cssUnit(),px=(x-r.left-r.width/2)/uc,py=-(y-r.top-r.height/2)/uc;if(Math.abs(px)>232)return null;let best=null;
+  for(const it of curSet){if(it.layer<0)continue;const[A0,Z0,ps]=it.pose,k=px/F,c=Math.cos(ps),sn=Math.sin(ps),den=sn*k-c;if(Math.abs(den)<1e-5)continue;
+    const B=F+Z0,s=(A0-B*k)/den,t=B+s*sn;if(t<4)continue;const yy=t*py/F;if(Math.abs(s)>CW/2||Math.abs(yy)>CH/2)continue;if(!best||t<best.t)best={t,layer:it.layer,u:s/CW+.5,v:.5-yy/CH,yaw:ps}}
+  if(!best||best.layer!==mod(cur,N)||Math.abs(best.yaw)>.3)return null;const c=CARDS[best.layer],h=c.hit;
+  return h&&best.u>=h[0]&&best.v>=h[1]&&best.u<=h[2]&&best.v<=h[3]?c:null};
+const act=c=>{if(!c||!c.go)return;if(c.go==='wa'){window.open('https://wa.me/522298515460','_blank','noopener');return}
+  const f=$('fType');if(f){f.value=c.go;f.dispatchEvent(new Event('change',{bubbles:true}))}
+  const t=$('contacto');try{history.pushState(null,'','#contacto')}catch(e){}t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+wrap.addEventListener('pointerdown',e=>{if(e.button>0||!booted)return;wrap.setPointerCapture?.(e.pointerId);L.pre={mode:L.mode};L.mode='drag';L.dragX=L.downX=e.clientX;L.dragP=L.P;L.v=0;L.moved=false;L.downT=L.lastT=perf();wrap.classList.add('drag');kick()});
+wrap.addEventListener('pointermove',e=>{if(L.mode!=='drag'){if(e.pointerType==='mouse'&&booted)wrap.classList.toggle('btn',!!btnAt(e.clientX,e.clientY));return}
+  const now=perf(),P=L.dragP-(e.clientX-L.dragX)/(cssUnit()*300),dt=Math.max(1/240,now-L.lastT);L.v=.6*L.v+.4*((P-L.P)/dt);L.P=P;L.lastT=now;if(Math.abs(e.clientX-L.downX)>5)L.moved=true});
+const up=e=>{if(L.mode!=='drag')return;wrap.classList.remove('drag');const now=perf();L.nextAuto=now+GAP;
+  if(!L.moved){/* a tap: a drawn button acts, the sides step, anywhere else lets the ring carry on */
+    const pre=L.pre&&L.pre.mode;if(pre==='spin'){L.mode='spin';L.t0+=now-L.downT}else if(pre==='spring'||pre==='fade'){L.mode=pre;L.lastT=now}else L.mode='rest';
+    if(e.type!=='pointercancel'){const b=btnAt(e.clientX,e.clientY);if(b)act(b);else{const u=uAt(e.clientX),th=Math.min(168,W/2/unit*.62);if(u>th)goTo(cur+1);else if(u<-th)goTo(cur-1)}}
+    kick();return}
+  /* a flick carries on at most about half a card, so a fast swipe never skips cards */
+  if(now-L.lastT>.08)L.v=0;const target=Math.round(L.P+Math.max(-.6,Math.min(.6,L.v*.16)));L.to=target;L.mode='spring';L.lastT=now;
+  if(target!==cur){cur=target;sync(false)}kick()};
+wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+wrap.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;hover=false;wrap.classList.remove('btn');L.nextAuto=Math.max(L.nextAuto,perf()+GAP*.5);kick()});
+wrap.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goTo(cur+(e.key==='ArrowRight'?1:-1))}
+  else if((e.key==='Enter'||e.key===' ')&&CARDS[mod(cur,N)].go){e.preventDefault();act(CARDS[mod(cur,N)])}});
+sec.addEventListener('focusin',e=>{keyIn=e.target.matches(':focus-visible')});
+sec.addEventListener('focusout',e=>{if(!sec.contains(e.relatedTarget)){keyIn=false;L.nextAuto=Math.max(L.nextAuto,perf()+GAP*.5);kick()}});
+$('wcPrev').addEventListener('click',()=>goTo(cur-1));
+$('wcNext').addEventListener('click',()=>goTo(cur+1));
+const setPaused=p=>{paused=p;pauseB.setAttribute('aria-label',p?'Reanudar el carrusel':'Pausar el carrusel');pauseB.querySelector('.wc-i-pause').toggleAttribute('hidden',p);pauseB.querySelector('.wc-i-play').toggleAttribute('hidden',!p);
+  if(!p){L.nextAuto=Math.max(L.nextAuto,perf()+GAP*.4);kick()}};
+pauseB.addEventListener('click',()=>setPaused(!paused));
+if(reduce)pauseB.hidden=true;
+const boot=()=>{if(booted)return;booted=true;
+  imgs=[...wrap.querySelectorAll('.wc-imgs img')];
+  imgs.forEach((im,i)=>{if(!im.complete)im.addEventListener('load',()=>{if(!cards[i])return;paintCard(cards[i],i);upload();draw(perf())},{once:true})});
+  gls=createGL(cv);if(!gls)ctx2d=cv.getContext('2d');
+  cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+  cv.addEventListener('webglcontextrestored',()=>{gls=createGL(cv);texW=0;resize();draw(perf())});
+  resize();
+  /* it opens at the slow end of a turn, a moment before its first spin */
+  const t0=perf();L.hiddenAt=t0;
+  if(!reduce){L.from=cur-1+DRIFT;L.to=cur+DRIFT;L.t0=t0-REST/30;L.n=STEP;L.mode='spin';L.P=L.from+spin(REST);L.nextAuto=t0+2.4}else{L.P=cur;L.nextAuto=Infinity}
+  new ResizeObserver(()=>{resize();draw(perf())}).observe(wrap);
+  let inView=false;
+  new IntersectionObserver(es=>{inView=es.some(e=>e.isIntersecting);setVisible(inView&&document.visibilityState==='visible')}).observe(wrap);
+  document.addEventListener('visibilitychange',()=>setVisible(inView&&document.visibilityState==='visible'));
+  draw(t0);sync(true)};
+const near=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){near.disconnect();boot()}},{rootMargin:'900px 0px'});near.observe(wrap);
+})();
 
 /* night vision slider */
 const cmp=$('cmp'),cr=$('cmpR'),det=$('det'),cOn=cmp.querySelector('.nv'),knob=cmp.querySelector('.knob');
