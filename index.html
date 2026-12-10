@@ -246,7 +246,7 @@ form .dbtn{grid-column:1/-1;justify-content:space-between;height:60px;white-spac
 .contact{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
 .contact a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.08);font-size:15px;color:#d9d7f0;text-decoration:none;transition:background-color 150ms ease}
 @media(hover:hover) and (pointer:fine){.contact a:hover{background:rgba(255,255,255,.16)}}
-/* the Vigilux card beside the form: black glass with water inside (after Nimbus UI "Tidepool" by guglielmogiannattasio.it).
+/* the Vigilux card beside the form: black glass, the business card on both faces (after Nimbus UI "Tidepool" by guglielmogiannattasio.it).
    Front: what the visitor types, live. Back: the real business card. Sizes are in cqw so the card scales as one piece. */
 .cta-row{display:grid;grid-template-columns:auto minmax(0,400px);justify-content:center;align-items:center;gap:clamp(40px,5vw,72px);margin-top:48px}
 .cta-row form{grid-template-columns:minmax(0,1fr);margin:0;max-width:none}
@@ -257,10 +257,8 @@ form .dbtn{grid-column:1/-1;justify-content:space-between;height:60px;white-spac
 .vc-edge{position:absolute;inset:0;border-radius:var(--vc-r,20px);transform:translateZ(-2.5px);background:#33333b;box-shadow:0 0 0 .6px rgba(255,255,255,.25)}
 .vc-face{position:absolute;inset:0;border-radius:var(--vc-r,20px);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:#f4f2ee;font-family:Inter,system-ui,sans-serif}
 .vc-front{background:radial-gradient(75% 85% at 50% 42%,#222224,#0b0b0c 70%,#060607);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.vc-water{position:absolute;inset:0;display:block;width:100%;height:100%}
-.vc-pool{display:none;position:absolute;inset:0;transform-origin:50% 100%;transform:scaleY(.17);background:linear-gradient(180deg,rgba(52,56,130,.75),rgba(22,24,72,.95))}
-.vc-scene[data-gl=off] .vc-water{display:none}
-.vc-scene[data-gl=off] .vc-pool{display:block}
+.vc-glass{position:absolute;inset:0;display:block;width:100%;height:100%}
+.vc-scene[data-gl=off] .vc-glass{display:none}
 .vc-ui{position:absolute;inset:0;padding-top:12.7cqw;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
 .vc-logo{height:13.5cqw;width:auto}
 .vc-word{display:block;margin-top:.8cqw;font:700 5cqw/1 Montserrat,sans-serif;letter-spacing:.06em;padding-left:.06em}
@@ -476,8 +474,7 @@ html{scroll-behavior:auto}
     <div class="vc-card" aria-hidden="true">
       <div class="vc-edge"></div>
       <div class="vc-face vc-front">
-        <canvas class="vc-water"></canvas>
-        <div class="vc-pool"></div>
+        <canvas class="vc-glass"></canvas>
         <div class="vc-ui">
           <img class="vc-logo" src="img/logo-v.png" alt="">
           <b class="vc-word">VIGILUX</b>
@@ -591,23 +588,18 @@ const ping=(x,y)=>{const d=document.createElement('span');d.className='ping';d.s
 ph.addEventListener('pointerdown',e=>{const[x,y]=local(e);aim(x,y);ping(x,y);useIt()});
 arm.addEventListener('click',()=>{const on=shell.classList.toggle('armed');arm.setAttribute('aria-pressed',on);$('heroArmT').textContent=on?'Alarma activada':'Activar alarma';if(on){ping(.5,.55);setTimeout(()=>ping(.3,.7),300);setTimeout(()=>ping(.75,.45),600)}useIt()});}
 
-/* the Vigilux card: black glass with water inside. On its own it sways and turns over now and then so the back
-   (contacts and QR) gets seen; hovering, tapping or typing hands control to the visitor. It leans toward the mouse,
-   the water stays level and sloshes, typing splashes it, sending fills it and turns it to the back. Ported to plain JS
-   from Nimbus UI "Tidepool" by guglielmogiannattasio.it. It only animates while it is on screen. */
+/* the Vigilux card: black glass with the business card on both faces. On its own it sways and turns over now and then
+   so the back (contacts and QR) gets seen; hovering, tapping or typing hands control to the visitor. It leans toward
+   the mouse and catches the light like glass; sending turns it to the back. Adapted to plain JS from Nimbus UI
+   "Tidepool" by guglielmogiannattasio.it. It only animates while it is on screen. */
 const vc=(()=>{
-const scene=$('vcard'),card=scene.querySelector('.vc-card'),shadow=scene.querySelector('.vc-shadow'),cv=scene.querySelector('.vc-water'),pool=scene.querySelector('.vc-pool');
+const scene=$('vcard'),card=scene.querySelector('.vc-card'),shadow=scene.querySelector('.vc-shadow'),cv=scene.querySelector('.vc-glass');
 const VERT='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAG=`precision highp float;
-uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec2 uTilt;uniform float uLevel;uniform float uSlope;uniform float uWave;
-uniform vec3 uA;uniform vec3 uB;uniform vec3 uW;uniform vec3 uC;uniform float uR;uniform float uBub;uniform float uOk;uniform vec4 uRip[4];
+uniform vec2 uRes;uniform float uDpr;uniform float uTime;uniform vec2 uTilt;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;uniform float uR;uniform float uOk;
 float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
-float caus(vec2 p,float t){vec2 q=p;float c=0.;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.1+t),cos(q.x*1.3-t*.7))*.6;c+=1./(1.+16.*abs(sin(q.x)*sin(q.y)));}return c/3.;}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float sq(float x){return x*x;}
-float surfY(float x){
- float rip=0.;for(int i=0;i<4;i++){vec4 R=uRip[i];if(R.w>0.){float dx=abs(x-R.x)-R.z*240.;rip+=R.w*exp(-R.z*1.8)*sin(dx*.13)*exp(-dx*dx/700.);}}
- return uRes.y*(1.-uLevel)+uSlope*(x-uRes.x*.5)+uWave*sin(x*.045+uTime*2.6)+(.9+uWave*.25)*sin(x*.11-uTime*1.7)+rip*4.;}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,uRes.y*uDpr-gl_FragCoord.y)/uDpr;
  vec2 c=uRes*.5;float d=sdRB(p-c,c-.5,uR);float m=smoothstep(.8,-.8,d);
@@ -616,20 +608,6 @@ void main(){
  vec3 col=mix(uA,uB,smoothstep(0.,.72,length(uv-vec2(.5,.42))));
  vec2 lp=vec2(.22-uTilt.x*.3,.15-uTilt.y*.3);vec2 q=(uv-lp)*vec2(1.5,2.3);
  col+=.09*exp(-dot(q,q)*2.5);
- float s=surfY(p.x);float sd=p.y-s;
- float under=smoothstep(-.8,.8,sd);
- float depth=clamp(sd/uRes.y,0.,1.);
- vec3 wc=mix(uW,uW*vec3(.35,.5,.8),depth*1.3);
- float cs=caus(p*.042+vec2(uSlope*3.,uTime*.05),uTime*.9);
- wc+=uC*smoothstep(.55,1.,cs)*.3*(1.-depth*.7);
- float bub=0.;
- for(int i=0;i<7;i++){float fi=float(i);float bx=uRes.x*(.1+.8*hash(vec2(fi,3.1)));float sp=30.+40.*hash(vec2(fi,7.7));
-  float by=uRes.y-mod(uTime*sp+hash(vec2(fi,1.3))*uRes.y,uRes.y*1.2);float br=1.2+2.2*hash(vec2(fi,9.1));
-  vec2 bp=p-vec2(bx+sin(uTime*2.+fi)*3.,by);float bd=length(bp)-br;
-  bub+=(smoothstep(.8,-.8,bd)*.25+smoothstep(.8,0.,abs(bd))*.5)*step(s+br,by);}
- wc+=vec3(1.)*bub*uBub;
- col=mix(col,mix(col,wc,.74),under);
- col+=mix(vec3(1.),uC,.55)*(exp(-sq(sd+1.)/2.)*.6+exp(-sq(sd-3.5)/12.)*.1);
  col+=uC*.07*uOk;
  float ang=dot(uv-.5,normalize(vec2(1.,.55)))+uTilt.x*.32-uTilt.y*.22;
  vec3 irid=.5+.5*cos(6.2831*(vec3(0.,.33,.67)+ang*1.7+uTime*.03));
@@ -641,8 +619,8 @@ void main(){
  col+=(hash(p+fract(uTime))-.5)*.014;
  gl_FragColor=vec4(col*m,m);
 }`;
-const T={a:[.13,.13,.135],b:[.024,.024,.027],w:[.11,.12,.32],c:[1,.84,.58]};
-const s={tilt:{x:0,y:0,vx:0,vy:0},aim:{x:0,y:0,on:false},flip:{a:0,v:0},slope:{s:0,v:0},lvl:{l:.17,v:0},level:.17,flipped:false,bub:false,ok:0,okT:0,rips:[],time:0,last:0,raf:0,awake:0,visible:false,dpr:1,
+const T={a:[.13,.13,.135],b:[.024,.024,.027],c:[1,.84,.58]};
+const s={tilt:{x:0,y:0,vx:0,vy:0},aim:{x:0,y:0,on:false},flip:{a:0,v:0},flipped:false,ok:0,okT:0,time:0,last:0,raf:0,awake:0,visible:false,dpr:1,
   auto:!reduce,stop:false,hold:false,at:0,next:2};
 let W=0,H=0,R=0,glc=null,ready=false;
 const initGL=()=>{const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return null;
@@ -651,17 +629,14 @@ const initGL=()=>{const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:
   gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const u={};['uRes','uDpr','uTime','uTilt','uLevel','uSlope','uWave','uA','uB','uW','uC','uR','uBub','uOk','uRip'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return{gl,u}};
+  const u={};['uRes','uDpr','uTime','uTilt','uA','uB','uC','uR','uOk'].forEach(n=>u[n]=gl.getUniformLocation(p,n));return{gl,u}};
 const draw=()=>{const tx=s.tilt.x,ty=s.tilt.y;
   card.style.transform=`rotateX(${(-ty*13).toFixed(3)}deg) rotateY(${(tx*17+s.flip.a).toFixed(3)}deg) rotateZ(${(tx*2.2).toFixed(3)}deg)`;
   shadow.style.transform=`translate(${(tx*14).toFixed(2)}px,${(18+ty*8).toFixed(2)}px) scale(${(.92-Math.abs(ty)*.04).toFixed(3)})`;
-  pool.style.transform=`scaleY(${Math.max(0,Math.min(1,s.lvl.l)).toFixed(3)})`;
   if(!glc||!W)return;const{gl:c,u}=glc;
   c.viewport(0,0,c.drawingBufferWidth,c.drawingBufferHeight);
-  c.uniform2f(u.uRes,W,H);c.uniform1f(u.uDpr,s.dpr);c.uniform1f(u.uTime,s.time);c.uniform2f(u.uTilt,tx,ty);c.uniform1f(u.uLevel,s.lvl.l);c.uniform1f(u.uSlope,s.slope.s);
-  c.uniform1f(u.uWave,reduce?0:Math.min(1.2+Math.abs(s.slope.v)*6+Math.abs(s.lvl.v)*30,6));
-  c.uniform3fv(u.uA,T.a);c.uniform3fv(u.uB,T.b);c.uniform3fv(u.uW,T.w);c.uniform3fv(u.uC,T.c);c.uniform1f(u.uR,R);c.uniform1f(u.uBub,s.bub&&!reduce?1:0);c.uniform1f(u.uOk,s.ok);
-  const rp=new Float32Array(16);s.rips.slice(-4).forEach((r,i)=>rp.set([r.x,0,r.age,r.amp],i*4));c.uniform4fv(u.uRip,rp);
+  c.uniform2f(u.uRes,W,H);c.uniform1f(u.uDpr,s.dpr);c.uniform1f(u.uTime,s.time);c.uniform2f(u.uTilt,tx,ty);
+  c.uniform3fv(u.uA,T.a);c.uniform3fv(u.uB,T.b);c.uniform3fv(u.uC,T.c);c.uniform1f(u.uR,R);c.uniform1f(u.uOk,s.ok);
   c.clearColor(0,0,0,0);c.clear(c.COLOR_BUFFER_BIT);c.drawArrays(c.TRIANGLES,0,3)};
 const step=dt=>{
   if(!reduce)s.time+=dt;
@@ -670,21 +645,15 @@ const step=dt=>{
   if(own&&!s.hold&&!s.aim.on){s.at+=dt;if(s.at>=s.next){s.flipped=!s.flipped;scene.setAttribute('aria-pressed',s.flipped);s.at=0;s.next=s.flipped?4.5:3.2}}
   if(reduce){s.tilt.x=0;s.tilt.y=0}else{s.tilt.vx+=(60*(ax-s.tilt.x)-11*s.tilt.vx)*dt;s.tilt.vy+=(60*(ay-s.tilt.y)-11*s.tilt.vy)*dt;s.tilt.x+=s.tilt.vx*dt;s.tilt.y+=s.tilt.vy*dt}
   const fa=s.flipped?180:0;
-  if(reduce)s.flip.a=fa;else{const far=Math.abs(fa-s.flip.a)>1;s.flip.v+=(150*(fa-s.flip.a)-17*s.flip.v)*dt;s.flip.a+=s.flip.v*dt;if(far)s.slope.v+=(s.flip.v>0?1:-1)*dt*1.4}
-  const st=-s.tilt.x*.075;
-  if(reduce)s.slope.s=st;else{s.slope.v+=(26*(st-s.slope.s)-1.6*s.slope.v)*dt;s.slope.s+=s.slope.v*dt}
-  s.slope.s=Math.max(-.35,Math.min(.35,s.slope.s));
-  if(reduce)s.lvl.l=s.level;else{s.lvl.v+=(14*(s.level-s.lvl.l)-5*s.lvl.v)*dt;s.lvl.l+=s.lvl.v*dt}
-  s.ok+=(s.okT-s.ok)*Math.min(1,dt*4);
-  s.rips.forEach(r=>r.age+=dt);s.rips=s.rips.filter(r=>r.age<2)};
-const busy=()=>(s.auto&&!s.stop)||(!reduce&&(performance.now()<s.awake||s.aim.on))||Math.abs(s.flip.v)>.3||Math.abs(s.flip.a-(s.flipped?180:0))>.3||Math.abs(s.lvl.v)>.002||Math.abs(s.lvl.l-s.level)>.003||Math.abs(s.tilt.vx)+Math.abs(s.tilt.vy)>.01||Math.abs(s.tilt.x)+Math.abs(s.tilt.y)>.004||Math.abs(s.slope.v)>.003||s.rips.length>0||Math.abs(s.okT-s.ok)>.01;
+  if(reduce)s.flip.a=fa;else{s.flip.v+=(150*(fa-s.flip.a)-17*s.flip.v)*dt;s.flip.a+=s.flip.v*dt}
+  s.ok+=(s.okT-s.ok)*Math.min(1,dt*4)};
+const busy=()=>(s.auto&&!s.stop)||(!reduce&&(performance.now()<s.awake||s.aim.on))||Math.abs(s.flip.v)>.3||Math.abs(s.flip.a-(s.flipped?180:0))>.3||Math.abs(s.tilt.vx)+Math.abs(s.tilt.vy)>.01||Math.abs(s.tilt.x)+Math.abs(s.tilt.y)>.004||Math.abs(s.okT-s.ok)>.01;
 const loop=()=>{if(s.raf||!s.visible)return;s.last=performance.now();
   const tick=now=>{const dt=Math.min((now-s.last)/1000,1/30);s.last=now;step(dt);
     if(s.visible&&busy()){draw();s.raf=requestAnimationFrame(tick)}else{s.flip.a=s.flipped?180:0;draw();s.raf=0}};
   s.raf=requestAnimationFrame(tick)};
 const poke=(ms=2400)=>{if(!reduce)s.awake=Math.max(s.awake,performance.now()+ms);loop()};
-const splash=(x,amp=1)=>{if(reduce||!W)return;s.rips.push({x,age:0,amp});s.lvl.v+=.25*amp;poke(1800)};
-const shake=()=>{if(reduce)return;s.tilt.vx+=5;s.lvl.v+=.15;poke(1200)};
+const shake=()=>{if(reduce)return;s.tilt.vx+=5;poke(1200)};
 const size=()=>{W=scene.offsetWidth;H=scene.offsetHeight;R=Math.round(W*.045);s.dpr=Math.min(devicePixelRatio||1,2);scene.style.setProperty('--vc-r',R+'px');
   if(glc){cv.width=Math.round(W*s.dpr);cv.height=Math.round(H*s.dpr)}draw()};
 const start=()=>{if(ready)return;ready=true;glc=initGL();scene.dataset.gl=glc?'on':'off';
@@ -695,21 +664,17 @@ new IntersectionObserver(([e])=>{s.visible=e.isIntersecting;if(s.visible){start(
 scene.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduce)return;const r=scene.getBoundingClientRect();
   s.aim.x=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));s.aim.y=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));s.aim.on=true;loop()});
 scene.addEventListener('pointerleave',()=>{s.aim.on=false;poke(300)});
-scene.addEventListener('pointerdown',e=>{const r=scene.getBoundingClientRect();splash(e.clientX-r.left,.8)});
 const setFlip=v=>{s.flipped=v;scene.setAttribute('aria-pressed',v);poke(600)};
 scene.addEventListener('click',()=>{s.stop=true;setFlip(!s.flipped)});
 scene.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.stop=true;setFlip(!s.flipped)}});
-/* typing splashes the water; while the form has focus the card stays on its front */
-const fN=$('fName'),fT=$('fTel'),fY=$('fType');
-[fN,fT].forEach(f=>f.addEventListener('input',()=>{s.stop=true;splash(W*(.2+Math.random()*.6),.3)}));
-fY.addEventListener('change',()=>splash(W*.5,.9));
+/* once the visitor types, the card stops turning on its own; while the form has focus it stays still */
+[$('fName'),$('fTel')].forEach(f=>f.addEventListener('input',()=>{s.stop=true}));
 const form=$('form');
-form.addEventListener('focusin',e=>{if(!e.target.matches('input,select'))return;s.hold=true;if(s.flipped)setFlip(false)});
+form.addEventListener('focusin',e=>{if(e.target.matches('input,select'))s.hold=true});
 form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))s.hold=false});
 form.addEventListener('invalid',shake,true);
-/* sending fills the card, then it turns over to show who calls back */
-const send=()=>{s.stop=true;s.level=.9;s.bub=true;poke(2400);
-  setTimeout(()=>{s.level=.17;s.bub=false;s.okT=1;setFlip(true);splash(W/2,1.4);setTimeout(()=>{s.okT=0;poke(800)},2400)},reduce?0:1250)};
+/* sending turns the card over to show who calls back */
+const send=()=>{s.stop=true;s.okT=1;setFlip(true);setTimeout(()=>{s.okT=0;poke(800)},2400)};
 return{send};
 })();
 
