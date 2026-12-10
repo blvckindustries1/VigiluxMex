@@ -256,26 +256,17 @@ form .dbtn{grid-column:1/-1;justify-content:space-between;height:60px;white-spac
 .vc-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;will-change:transform}
 .vc-edge{position:absolute;inset:0;border-radius:var(--vc-r,20px);transform:translateZ(-2.5px);background:#33333b;box-shadow:0 0 0 .6px rgba(255,255,255,.25)}
 .vc-face{position:absolute;inset:0;border-radius:var(--vc-r,20px);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;color:#f4f2ee;font-family:Inter,system-ui,sans-serif}
-.vc-front{background:linear-gradient(160deg,#17171b,#040405);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.vc-front{background:radial-gradient(75% 85% at 50% 42%,#222224,#0b0b0c 70%,#060607);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 .vc-water{position:absolute;inset:0;display:block;width:100%;height:100%}
-.vc-pool{display:none;position:absolute;inset:0;transform-origin:50% 100%;transform:scaleY(.28);background:linear-gradient(180deg,rgba(52,56,130,.75),rgba(22,24,72,.95))}
+.vc-pool{display:none;position:absolute;inset:0;transform-origin:50% 100%;transform:scaleY(.17);background:linear-gradient(180deg,rgba(52,56,130,.75),rgba(22,24,72,.95))}
 .vc-scene[data-gl=off] .vc-water{display:none}
 .vc-scene[data-gl=off] .vc-pool{display:block}
-.vc-ui{position:absolute;inset:0;padding:6.5cqw 7.5cqw 6cqw;display:flex;flex-direction:column;pointer-events:none}
-.vc-top{display:flex;justify-content:space-between;align-items:center}
-.vc-lock{display:flex;align-items:center;gap:2.4cqw}
-.vc-lock img{height:8.5cqw;width:auto}
-.vc-lock b{display:block;font:700 4.3cqw/1 Montserrat,sans-serif;letter-spacing:.16em}
-.vc-lock small{display:block;margin-top:1.3cqw;font:600 2.1cqw/1 Montserrat,sans-serif;letter-spacing:.42em;color:#c8b08a}
-.vc-turn{width:5.6cqw;height:5.6cqw;color:#c8b08a}
-.vc-rule{display:block;width:11cqw;height:1.5px;margin-top:5.5cqw;background:#c8b08a}
-.vc-num{margin-top:auto;font:500 5.7cqw/1 Inter,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-.vc-bottom{display:flex;align-items:flex-end;gap:7cqw;margin-top:4.5cqw}
-.vc-field{display:flex;flex-direction:column;gap:1.2cqw;min-width:0}
-.vc-lbl{font:600 2.4cqw/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c8b08a}
-.vc-val{font:600 3.4cqw/1.1 Inter,sans-serif;letter-spacing:.04em;white-space:nowrap}
-.vc-name{max-width:40cqw;overflow:hidden;text-overflow:ellipsis}
-.vc-mark{margin-left:auto;font:700 3.8cqw/1 Montserrat,sans-serif;color:#c8b08a}
+.vc-ui{position:absolute;inset:0;padding-top:12.7cqw;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.vc-logo{height:13.5cqw;width:auto}
+.vc-word{display:block;margin-top:.8cqw;font:700 5cqw/1 Montserrat,sans-serif;letter-spacing:.06em;padding-left:.06em}
+.vc-sub{display:block;margin-top:.5cqw;font:600 2.2cqw/1 Montserrat,sans-serif;letter-spacing:.22em;padding-left:.22em}
+.vc-rule{display:block;width:15cqw;height:1.5px;margin-top:3.4cqw;background:#c8b08a}
+.vc-tag{display:block;margin-top:2.8cqw;font:400 2.4cqw/1 Inter,sans-serif;letter-spacing:.2em;padding-left:.2em;color:#cdb68f;white-space:nowrap}
 .vc-back{transform:translateZ(-5px) rotateY(180deg);background:radial-gradient(120% 90% at 30% 0,#1c1c21,#060607 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:6.5cqw 7cqw 5.5cqw;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;column-gap:5cqw}
 .vc-bhead{display:flex;align-items:center;gap:2.6cqw}
 .vc-bhead img{height:9cqw;width:auto}
@@ -480,7 +471,7 @@ html{scroll-behavior:auto}
   <h2 class="h2" id="ctaH">Duerme tranquilo <em>esta noche.</em></h2>
   <p class="lead">Déjanos tus datos. Te llamamos hoy.</p>
   <div class="cta-row">
-  <div class="vc-scene" id="vcard" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta de Vigilux con tus datos. Tócala para ver el reverso con nuestros contactos.">
+  <div class="vc-scene" id="vcard" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta de presentación de Vigilux. Tócala para ver el reverso con nuestros contactos.">
     <div class="vc-shadow" aria-hidden="true"></div>
     <div class="vc-card" aria-hidden="true">
       <div class="vc-edge"></div>
@@ -488,17 +479,11 @@ html{scroll-behavior:auto}
         <canvas class="vc-water"></canvas>
         <div class="vc-pool"></div>
         <div class="vc-ui">
-          <div class="vc-top">
-            <span class="vc-lock"><img src="img/logo-v.png" alt=""><span><b>VIGILUX</b><small>SECURITY</small></span></span>
-            <svg class="vc-turn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>
-          </div>
+          <img class="vc-logo" src="img/logo-v.png" alt="">
+          <b class="vc-word">VIGILUX</b>
+          <small class="vc-sub">SECURITY</small>
           <span class="vc-rule"></span>
-          <div class="vc-num" id="vcTel">+52 ••• ••• ••••</div>
-          <div class="vc-bottom">
-            <div class="vc-field"><span class="vc-lbl">Nombre</span><span class="vc-val vc-name" id="vcName">TU NOMBRE</span></div>
-            <div class="vc-field"><span class="vc-lbl">Proteger</span><span class="vc-val" id="vcType">CASA</span></div>
-            <span class="vc-mark">24/7</span>
-          </div>
+          <span class="vc-tag">TU SEGURIDAD, NUESTRA PRIORIDAD</span>
         </div>
       </div>
       <div class="vc-face vc-back">
@@ -606,9 +591,10 @@ const ping=(x,y)=>{const d=document.createElement('span');d.className='ping';d.s
 ph.addEventListener('pointerdown',e=>{const[x,y]=local(e);aim(x,y);ping(x,y);useIt()});
 arm.addEventListener('click',()=>{const on=shell.classList.toggle('armed');arm.setAttribute('aria-pressed',on);$('heroArmT').textContent=on?'Alarma activada':'Activar alarma';if(on){ping(.5,.55);setTimeout(()=>ping(.3,.7),300);setTimeout(()=>ping(.75,.45),600)}useIt()});}
 
-/* the Vigilux card: black glass with water inside. It leans toward the mouse, the water stays level and sloshes,
-   typing splashes it, sending fills it and turns it over to the business card. Ported to plain JS from
-   Nimbus UI "Tidepool" by guglielmogiannattasio.it. The loop only runs for a few seconds after something happens. */
+/* the Vigilux card: black glass with water inside. On its own it sways and turns over now and then so the back
+   (contacts and QR) gets seen; hovering, tapping or typing hands control to the visitor. It leans toward the mouse,
+   the water stays level and sloshes, typing splashes it, sending fills it and turns it to the back. Ported to plain JS
+   from Nimbus UI "Tidepool" by guglielmogiannattasio.it. It only animates while it is on screen. */
 const vc=(()=>{
 const scene=$('vcard'),card=scene.querySelector('.vc-card'),shadow=scene.querySelector('.vc-shadow'),cv=scene.querySelector('.vc-water'),pool=scene.querySelector('.vc-pool');
 const VERT='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -627,7 +613,7 @@ void main(){
  vec2 c=uRes*.5;float d=sdRB(p-c,c-.5,uR);float m=smoothstep(.8,-.8,d);
  if(m<=0.){gl_FragColor=vec4(0.);return;}
  vec2 uv=p/uRes;
- vec3 col=mix(uA,uB,clamp(uv.y*.75+uv.x*.4,0.,1.));
+ vec3 col=mix(uA,uB,smoothstep(0.,.72,length(uv-vec2(.5,.42))));
  vec2 lp=vec2(.22-uTilt.x*.3,.15-uTilt.y*.3);vec2 q=(uv-lp)*vec2(1.5,2.3);
  col+=.09*exp(-dot(q,q)*2.5);
  float s=surfY(p.x);float sd=p.y-s;
@@ -655,8 +641,9 @@ void main(){
  col+=(hash(p+fract(uTime))-.5)*.014;
  gl_FragColor=vec4(col*m,m);
 }`;
-const T={a:[.085,.085,.1],b:[.01,.01,.016],w:[.11,.12,.32],c:[1,.84,.58]};
-const s={tilt:{x:0,y:0,vx:0,vy:0},aim:{x:0,y:0,on:false},flip:{a:0,v:0},slope:{s:0,v:0},lvl:{l:.28,v:0},level:.28,flipped:false,bub:false,ok:0,okT:0,rips:[],time:0,last:0,raf:0,awake:0,visible:false,dpr:1};
+const T={a:[.13,.13,.135],b:[.024,.024,.027],w:[.11,.12,.32],c:[1,.84,.58]};
+const s={tilt:{x:0,y:0,vx:0,vy:0},aim:{x:0,y:0,on:false},flip:{a:0,v:0},slope:{s:0,v:0},lvl:{l:.17,v:0},level:.17,flipped:false,bub:false,ok:0,okT:0,rips:[],time:0,last:0,raf:0,awake:0,visible:false,dpr:1,
+  auto:!reduce,stop:false,hold:false,at:0,next:2};
 let W=0,H=0,R=0,glc=null,ready=false;
 const initGL=()=>{const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return null;
   const sh=(t,src)=>{const x=gl.createShader(t);if(!x)return null;gl.shaderSource(x,src);gl.compileShader(x);return gl.getShaderParameter(x,gl.COMPILE_STATUS)?x:null};
@@ -678,7 +665,9 @@ const draw=()=>{const tx=s.tilt.x,ty=s.tilt.y;
   c.clearColor(0,0,0,0);c.clear(c.COLOR_BUFFER_BIT);c.drawArrays(c.TRIANGLES,0,3)};
 const step=dt=>{
   if(!reduce)s.time+=dt;
-  const ax=s.aim.on?s.aim.x:0,ay=s.aim.on?s.aim.y:0;
+  const own=s.auto&&!s.stop;
+  const ax=s.aim.on?s.aim.x:own?.24*Math.sin(s.time*.7):0,ay=s.aim.on?s.aim.y:own?.12*Math.sin(s.time*.5+1):0;
+  if(own&&!s.hold&&!s.aim.on){s.at+=dt;if(s.at>=s.next){s.flipped=!s.flipped;scene.setAttribute('aria-pressed',s.flipped);s.at=0;s.next=s.flipped?4.5:3.2}}
   if(reduce){s.tilt.x=0;s.tilt.y=0}else{s.tilt.vx+=(60*(ax-s.tilt.x)-11*s.tilt.vx)*dt;s.tilt.vy+=(60*(ay-s.tilt.y)-11*s.tilt.vy)*dt;s.tilt.x+=s.tilt.vx*dt;s.tilt.y+=s.tilt.vy*dt}
   const fa=s.flipped?180:0;
   if(reduce)s.flip.a=fa;else{const far=Math.abs(fa-s.flip.a)>1;s.flip.v+=(150*(fa-s.flip.a)-17*s.flip.v)*dt;s.flip.a+=s.flip.v*dt;if(far)s.slope.v+=(s.flip.v>0?1:-1)*dt*1.4}
@@ -688,7 +677,7 @@ const step=dt=>{
   if(reduce)s.lvl.l=s.level;else{s.lvl.v+=(14*(s.level-s.lvl.l)-5*s.lvl.v)*dt;s.lvl.l+=s.lvl.v*dt}
   s.ok+=(s.okT-s.ok)*Math.min(1,dt*4);
   s.rips.forEach(r=>r.age+=dt);s.rips=s.rips.filter(r=>r.age<2)};
-const busy=()=>(!reduce&&(performance.now()<s.awake||s.aim.on))||Math.abs(s.flip.v)>.3||Math.abs(s.flip.a-(s.flipped?180:0))>.3||Math.abs(s.lvl.v)>.002||Math.abs(s.lvl.l-s.level)>.003||Math.abs(s.tilt.vx)+Math.abs(s.tilt.vy)>.01||Math.abs(s.tilt.x)+Math.abs(s.tilt.y)>.004||Math.abs(s.slope.v)>.003||s.rips.length>0||Math.abs(s.okT-s.ok)>.01;
+const busy=()=>(s.auto&&!s.stop)||(!reduce&&(performance.now()<s.awake||s.aim.on))||Math.abs(s.flip.v)>.3||Math.abs(s.flip.a-(s.flipped?180:0))>.3||Math.abs(s.lvl.v)>.002||Math.abs(s.lvl.l-s.level)>.003||Math.abs(s.tilt.vx)+Math.abs(s.tilt.vy)>.01||Math.abs(s.tilt.x)+Math.abs(s.tilt.y)>.004||Math.abs(s.slope.v)>.003||s.rips.length>0||Math.abs(s.okT-s.ok)>.01;
 const loop=()=>{if(s.raf||!s.visible)return;s.last=performance.now();
   const tick=now=>{const dt=Math.min((now-s.last)/1000,1/30);s.last=now;step(dt);
     if(s.visible&&busy()){draw();s.raf=requestAnimationFrame(tick)}else{s.flip.a=s.flipped?180:0;draw();s.raf=0}};
@@ -701,28 +690,27 @@ const size=()=>{W=scene.offsetWidth;H=scene.offsetHeight;R=Math.round(W*.045);s.
 const start=()=>{if(ready)return;ready=true;glc=initGL();scene.dataset.gl=glc?'on':'off';
   if(glc)cv.addEventListener('webglcontextlost',e=>{e.preventDefault();glc=null;scene.dataset.gl='off'});
   size();new ResizeObserver(size).observe(scene)};
-new IntersectionObserver(([e])=>{s.visible=e.isIntersecting;if(s.visible){start();poke(2000)}},{rootMargin:'120px'}).observe(scene);
-/* the pointer leans the card (mouse only), a tap or Enter turns it over */
+new IntersectionObserver(([e])=>{s.visible=e.isIntersecting;if(s.visible){start();s.at=0;s.next=s.flipped?4.5:2;poke(2000)}},{rootMargin:'120px'}).observe(scene);
+/* the pointer leans the card (mouse only), a tap or Enter turns it over and stops the turning on its own */
 scene.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reduce)return;const r=scene.getBoundingClientRect();
   s.aim.x=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));s.aim.y=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));s.aim.on=true;loop()});
 scene.addEventListener('pointerleave',()=>{s.aim.on=false;poke(300)});
 scene.addEventListener('pointerdown',e=>{const r=scene.getBoundingClientRect();splash(e.clientX-r.left,.8)});
 const setFlip=v=>{s.flipped=v;scene.setAttribute('aria-pressed',v);poke(600)};
-scene.addEventListener('click',()=>setFlip(!s.flipped));
-scene.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setFlip(!s.flipped)}});
-/* what the visitor types shows up on the front, live */
-const fN=$('fName'),fT=$('fTel'),fY=$('fType'),vN=$('vcName'),vT=$('vcTel'),vY=$('vcType');
-const tel=v=>{let d=v.replace(/\D/g,'');if(d.length>10&&d.startsWith('52'))d=d.slice(2);d=d.slice(0,10).padEnd(10,'•');return '+52 '+d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6)};
-const sync=()=>{vN.textContent=(fN.value.trim()||'Tu nombre').toUpperCase();vT.textContent=tel(fT.value);vY.textContent=fY.value.toUpperCase()};
-[fN,fT].forEach(f=>f.addEventListener('input',()=>{sync();splash(W*(.2+Math.random()*.6),.3)}));
-fY.addEventListener('change',()=>{sync();splash(W*.5,.9)});
+scene.addEventListener('click',()=>{s.stop=true;setFlip(!s.flipped)});
+scene.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.stop=true;setFlip(!s.flipped)}});
+/* typing splashes the water; while the form has focus the card stays on its front */
+const fN=$('fName'),fT=$('fTel'),fY=$('fType');
+[fN,fT].forEach(f=>f.addEventListener('input',()=>{s.stop=true;splash(W*(.2+Math.random()*.6),.3)}));
+fY.addEventListener('change',()=>splash(W*.5,.9));
 const form=$('form');
-form.addEventListener('focusin',e=>{if(s.flipped&&e.target.matches('input,select'))setFlip(false)});
+form.addEventListener('focusin',e=>{if(!e.target.matches('input,select'))return;s.hold=true;if(s.flipped)setFlip(false)});
+form.addEventListener('focusout',e=>{if(!form.contains(e.relatedTarget))s.hold=false});
 form.addEventListener('invalid',shake,true);
 /* sending fills the card, then it turns over to show who calls back */
-const send=()=>{s.level=.9;s.bub=true;poke(2400);
-  setTimeout(()=>{s.level=.28;s.bub=false;s.okT=1;setFlip(true);sync();splash(W/2,1.4);setTimeout(()=>{s.okT=0;poke(800)},2400)},reduce?0:1250)};
-return{sync,send,splash:()=>splash(W*.5,.9)};
+const send=()=>{s.stop=true;s.level=.9;s.bub=true;poke(2400);
+  setTimeout(()=>{s.level=.17;s.bub=false;s.okT=1;setFlip(true);splash(W/2,1.4);setTimeout(()=>{s.okT=0;poke(800)},2400)},reduce?0:1250)};
+return{send};
 })();
 
 /* quote form: opens WhatsApp with the details filled in */
