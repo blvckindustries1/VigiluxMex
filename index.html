@@ -71,6 +71,40 @@ main{padding:0 var(--gap) var(--gap);display:grid;gap:var(--gap)}
 .hcta:hover,.hbig:hover{background:color-mix(in srgb,var(--orange) 86%,var(--navy))}
 .dbtn:hover i svg,.dpill:hover i svg{transform:translateX(3px)}
 }
+/* "Cotizar gratis": a press opens the pill into a night street, the Vigilux van takes the kit away, the pill closes
+   as a tick and the page goes to the form (after Depot by Code and Chill; the script builds the scene) */
+.vn{position:relative;overflow:hidden;isolation:isolate}
+.vn::before,.vn::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;opacity:0;pointer-events:none}
+.vn::before{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 42%),linear-gradient(180deg,#1c1d45,#0b0c24);transition:opacity 200ms linear}
+.vn::after{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 44%),linear-gradient(180deg,#2c2969,var(--navy));transition:opacity 320ms var(--ease-enter)}
+.vn-go{position:relative;z-index:3;display:inline-flex;align-items:center;gap:inherit;flex:1;justify-content:inherit;transition:opacity 180ms linear,transform 320ms var(--ease-enter),visibility 180ms linear}
+.vn-done{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity 180ms linear,transform 320ms var(--ease-enter),visibility 180ms linear}
+.vn-tick{width:20px;height:20px;flex:none;fill:none;stroke:var(--orange);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 420ms var(--ease-enter)}
+.vn-scene{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity 240ms linear}
+.vn-scene svg{display:block;width:100%;height:100%}
+.vn[data-phase]::before,.vn[data-phase=running] .vn-scene,.vn[data-phase=done]::after{opacity:1}
+.vn[data-phase] .vn-go{opacity:0;visibility:hidden;transform:translateY(-9px)}
+.vn[data-phase=done] .vn-done{opacity:1;visibility:visible;transform:none}
+.vn[data-phase=done] .vn-tick{stroke-dashoffset:0;transition-delay:120ms}
+.vn-road{stroke:rgba(255,255,255,.17);stroke-width:1}
+.vn-ticks{stroke:rgba(255,255,255,.1);stroke-width:1.6;stroke-linecap:round}
+.vn-pn{stop-color:#ffd6a0;stop-opacity:.17}.vn-pf,.vn-bf{stop-color:#ffd6a0;stop-opacity:0}.vn-bn{stop-color:#ffd6a0;stop-opacity:.5}
+.vn-tyre{fill:#0c0d22}.vn-rim{fill:#e6e8f1}.vn-spokes{fill:none;stroke:#0c0d22;stroke-width:1.1;stroke-linecap:round}
+.vn-shell{fill:#f3f4f9}.vn-roof{fill:#fff}.vn-stripe{fill:var(--orange)}.vn-shade{fill:rgba(12,13,34,.12)}
+.vn-glass{fill:var(--navy)}.vn-seam{stroke:rgba(12,13,34,.22);stroke-width:.8}.vn-handle{stroke:rgba(12,13,34,.35);stroke-width:1.1;stroke-linecap:round}.vn-mirror{stroke:var(--navy);stroke-width:1.4;stroke-linecap:round}
+.vn-mark{fill:var(--navy);font:800 3.7px Montserrat,sans-serif;letter-spacing:.35px}
+.vn-bay{fill:#0c0d22}.vn-floor{fill:#3c3f63}.vn-frame{fill:none;stroke:rgba(12,13,34,.3);stroke-width:1}
+.vn-slat{fill:#d6d9e6}.vn-slat-line,.vn-rail{fill:#a9aec6}
+.vn-lamp{fill:#ffd6a0;opacity:.34;transition:opacity 160ms linear}.vn-tail{fill:#ff6b57}.vn-head{opacity:.5}
+.vn-beam{opacity:0;transition:opacity 260ms linear}
+.vn-van.is-driving .vn-beam,.vn-van.is-driving .vn-head,.vn-van.is-braking .vn-tail{opacity:1}
+.vn-speed{stroke:#fff;stroke-width:1.4;stroke-linecap:round;opacity:0;transition:opacity 140ms linear}
+.vn-van.is-launching .vn-speed{opacity:.5;transition-delay:90ms}
+.vn-dust{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center}
+.vn-van.is-launching .vn-dust{animation:vn-dust 620ms var(--ease-enter) 40ms 1}
+@keyframes vn-dust{0%{opacity:0;transform:translate(0,0) scale(.4)}22%{opacity:.2;transform:translate(-3px,-1px) scale(.85)}100%{opacity:0;transform:translate(-18px,-5px) scale(1.6)}}
+.vn-box{fill:#c98a4b}.vn-tape{stroke:var(--navy);stroke-width:1.5}.vn-label{fill:#f3f4f9}
+.vn-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* links: one look, a 1px line that draws in from the left */
 .links{display:flex;gap:2px;margin:0 auto}
 .links a,footer nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--navy);font:500 14px Inter;white-space:nowrap;transition:color 150ms ease}
@@ -587,6 +621,103 @@ shell.addEventListener('pointermove',e=>{const[x,y]=local(e);aim(x,y);if(e.point
 const ping=(x,y)=>{const d=document.createElement('span');d.className='ping';d.style.left=x*100+'%';d.style.top=y*100+'%';d.innerHTML='<i></i><i></i><b></b>';pings.appendChild(d);setTimeout(()=>d.remove(),1700)};
 ph.addEventListener('pointerdown',e=>{const[x,y]=local(e);aim(x,y);ping(x,y);useIt()});
 arm.addEventListener('click',()=>{const on=shell.classList.toggle('armed');arm.setAttribute('aria-pressed',on);$('heroArmT').textContent=on?'Alarma activada':'Activar alarma';if(on){ping(.5,.55);setTimeout(()=>ping(.3,.7),300);setTimeout(()=>ping(.75,.45),600)}useIt()});}
+
+/* "Cotizar gratis": the press opens the pill into a night street. A box with the kit is set down, the Vigilux van
+   pulls up, dips on its nose as it brakes, rolls its shutter up, takes the box aboard, shuts it, squats and leaves;
+   the pill closes as a tick and the page goes to the form. One number moves the van: the wheels turn by it
+   (7.639° a unit, 360 / 2π·7.5) so they never slip, and the box subtracts it so it stands still on the road.
+   A second press skips straight to the form. Adapted to plain JS from Depot by Code and Chill. Without motion
+   the links simply go to the form. */
+if(!reduce){
+const K=.82,WD=7.639,ST=8,BH=24,RY=36.5,FLOOR=24.5,Y0=-12,OFFL=-130;
+const bz=(x1,y1,x2,y2)=>{const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t,dx=t=>(3*ax*t+2*bx)*t+cx;
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;
+    for(let i=0;i<8;i++){const e=sx(t)-x;if(Math.abs(e)<1e-5)return sy(t);const d=dx(t);if(Math.abs(d)<1e-6)break;t-=e/d}
+    let lo=0,hi=1;t=x;for(let i=0;i<24;i++){const v=sx(t);if(Math.abs(v-x)<1e-5)break;if(v<x)lo=t;else hi=t;t=(lo+hi)/2}return sy(t)}};
+const LIN=t=>t,OUT=bz(0,0,.58,1),BRAKE=bz(.24,.62,.3,1),LAUNCH=bz(.5,0,.74,.52),SETTLE=bz(.22,1,.36,1),DROP=bz(.42,0,.72,1),
+  UP=bz(.3,.85,.35,1),DOWN=bz(.45,0,.4,1),RISE=bz(.2,.72,.4,1),FALL=bz(.5,0,.85,.6);
+class Ch{constructor(v){this.v=this.a=this.b=v;this.t=1;this.d=0;this.e=LIN}
+  to(b,d,e){this.a=this.v;this.b=b;this.d=d*K;this.e=e;this.t=0}
+  set(v){this.v=this.a=this.b=v;this.t=1}
+  tick(dt){if(this.t>=1)return false;this.t=Math.min(1,this.t+dt/this.d);this.v=this.a+(this.b-this.a)*this.e(this.t);return true}}
+const BODY='M4 34 L4 9 Q4 4 9 4 L80 4 L80 12 L97 12 L107 22 L112 22 Q117 22 117 28 L117 34 Z';
+const wheel=x=>`<g transform="translate(${x} 36.5)"><g class="vn-wh"><circle class="vn-tyre" r="7.5"/><circle class="vn-rim" r="4.2"/><path class="vn-spokes" d="M0 -4.2 L0 4.2 M-3.64 -2.1 L3.64 2.1 M-3.64 2.1 L3.64 -2.1"/><circle class="vn-tyre" r="1.5"/></g></g>`;
+const scene=id=>`<span class="vn-scene" aria-hidden="true"><svg viewBox="0 0 220 62" preserveAspectRatio="xMidYMid slice" focusable="false"><defs>
+<clipPath id="${id}b" clipPathUnits="userSpaceOnUse"><path d="${BODY}"/></clipPath>
+<pattern id="${id}s" width="4" height="3.4" patternUnits="userSpaceOnUse"><rect class="vn-slat" width="4" height="3.4"/><rect class="vn-slat-line" width="4" height="1.1" y="2.3"/></pattern>
+<linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop class="vn-bn" offset="0"/><stop class="vn-bf" offset="1"/></linearGradient>
+<radialGradient id="${id}p" cx=".5" cy="1" r=".72"><stop class="vn-pn" offset="0"/><stop class="vn-pf" offset="1"/></radialGradient>
+<clipPath id="${id}c" clipPathUnits="userSpaceOnUse"><rect class="vn-cut" x="-20" y="-47.5" width="40" height="60"/></clipPath></defs>
+<ellipse class="vn-pool" cx="128" cy="47.5" rx="86" ry="15" fill="url(#${id}p)"/><line class="vn-road" x1="-20" y1="47.5" x2="2000" y2="47.5"/><g class="vn-ticks"></g>
+<g class="vn-van" transform="translate(${OFFL} 3.5)">
+<g class="vn-speed"><line x1="-24" y1="12" x2="-6" y2="12"/><line x1="-30" y1="21" x2="-8" y2="21"/><line x1="-22" y1="30" x2="-5" y2="30"/></g>
+<g class="vn-dust"><circle cx="10" cy="41" r="3.4"/><circle cx="1" cy="38" r="2.6"/><circle cx="-6" cy="42" r="2"/></g>
+<g class="vn-lift"><g class="vn-pitch"><path class="vn-shell" d="${BODY}"/>
+<g clip-path="url(#${id}b)"><rect class="vn-stripe" y="26.5" width="122" height="4"/><rect class="vn-shade" y="30.5" width="122" height="4"/><rect class="vn-roof" y="4" width="82" height="2.6"/></g>
+<rect class="vn-bay" x="30" y="8" width="32" height="24" rx="1.2"/><rect class="vn-floor" x="30" y="30.6" width="32" height="1.4"/>
+<rect class="vn-curtain" x="30" y="8" width="32" height="24" fill="url(#${id}s)"/>
+<rect class="vn-rail" x="29.4" y="30" width="33.2" height="2.2" rx="1.1"/><rect class="vn-frame" x="29.4" y="7.4" width="33.2" height="25.2" rx="1.6"/>
+<path class="vn-glass" d="M82.5 14 L89.4 14 L89.4 21 L82.5 21 Z"/><path class="vn-glass" d="M91 14 L96 14 L103.6 21 L91 21 Z"/>
+<line class="vn-seam" x1="80.8" y1="12.4" x2="80.8" y2="33"/><line class="vn-handle" x1="83.6" y1="24.4" x2="87.4" y2="24.4"/><path class="vn-mirror" d="M96.6 12.6 L100.4 10.4"/>
+<image href="img/logo-v-navy.png" x="11" y="8.6" width="13" height="11.5"/><text class="vn-mark" x="17.5" y="24.4" text-anchor="middle">VIGILUX</text>
+<rect class="vn-lamp vn-tail" x="4.4" y="24" width="2.6" height="4.4" rx="1.2"/><rect class="vn-lamp vn-head" x="113.6" y="23.8" width="3.4" height="3.6" rx="1.4"/>
+<path class="vn-beam" d="M116 24 L155 16 L155 34 L116 29 Z" fill="url(#${id}l)"/></g></g>
+${wheel(22)}${wheel(99)}
+<g class="vn-parcel" transform="translate(0 ${Y0})"><g clip-path="url(#${id}c)"><rect class="vn-box" x="-7.5" y="-7.5" width="15" height="15" rx="1.4"/><path class="vn-tape" d="M-7.5 -1.4 L7.5 -1.4 M1.2 -7.5 L1.2 7.5"/><rect class="vn-label" x="-5.4" y="-6" width="5.2" height="3.6" rx=".8"/></g></g>
+</g></svg></span>`;
+const live=document.createElement('p');live.className='vn-sr';live.setAttribute('role','status');document.body.appendChild(live);
+const toForm=()=>{const t=$('contacto');try{history.pushState(null,'','#contacto')}catch(e){}t.scrollIntoView({behavior:'smooth',block:'start'})};
+document.querySelectorAll('a.hcta,a.hbig').forEach((btn,n)=>{
+  const go=document.createElement('span');go.className='vn-go';go.append(...btn.childNodes);
+  btn.setAttribute('aria-label',go.textContent.trim());btn.classList.add('vn');
+  btn.insertAdjacentHTML('afterbegin',scene('vn'+n));btn.append(go);
+  btn.insertAdjacentHTML('beforeend','<span class="vn-done" aria-hidden="true"><svg class="vn-tick" viewBox="0 0 24 24"><path d="M4.6 12.7 L9.6 17.6 L19.4 7.2" pathLength="1"/></svg>¡En camino!</span>');
+  const q=s=>btn.querySelector(s),svg=q('.vn-scene svg'),van=q('.vn-van'),lift=q('.vn-lift'),pitch=q('.vn-pitch'),curtain=q('.vn-curtain'),rail=q('.vn-rail'),
+    parcel=q('.vn-parcel'),cut=q('.vn-cut'),pool=q('.vn-pool'),ticks=q('.vn-ticks'),wh=[...btn.querySelectorAll('.vn-wh')];
+  const vx=new Ch(OFFL),sh=new Ch(1),pt=new Ch(0),bob=new Ch(0),px=new Ch(0),py=new Ch(Y0),all=[vx,sh,pt,bob,px,py];
+  let W=220,P=50,state='idle',aboard=false,left=false,raf=0,last=0,timers=[];
+  /* the street is as wide as the pill, so the van parks in its middle at any size */
+  const fit=()=>{const r=btn.getBoundingClientRect();W=Math.max(180,62*r.width/Math.max(1,r.height));P=W/2-60.5;
+    svg.setAttribute('viewBox',`0 0 ${W.toFixed(1)} 62`);pool.setAttribute('cx',(P+78).toFixed(1));
+    let t='';for(let x=6;x<W;x+=40)t+=`<line x1="${x}" y1="53" x2="${x+18}" y2="53"/>`;ticks.innerHTML=t};
+  const draw=()=>{const x=vx.v,s=sh.v,spin=`rotate(${(x*WD).toFixed(2)})`;
+    van.setAttribute('transform',`translate(${x.toFixed(2)} 3.5)`);wh.forEach(w=>w.setAttribute('transform',spin));
+    lift.setAttribute('transform',`translate(0 ${bob.v.toFixed(3)})`);pitch.setAttribute('transform',`rotate(${pt.v.toFixed(3)} 77.5 34.5)`);
+    curtain.setAttribute('transform',`translate(0 ${ST}) scale(1 ${s.toFixed(4)}) translate(0 ${-ST})`);rail.setAttribute('transform',`translate(0 ${((s-1)*BH).toFixed(3)})`);
+    parcel.setAttribute('transform',`translate(${(px.v-x).toFixed(2)} ${py.v.toFixed(2)})`);
+    /* once aboard, the box is hidden by exactly as much of itself as the shutter covers */
+    cut.setAttribute('y',(-7.5+(aboard?Math.max(0,s*BH-9):-40)).toFixed(3))};
+  const loop=t=>{const dt=last?Math.min(64,t-last):16.7;last=t;let m=false;for(const c of all)m=c.tick(dt)||m;draw();if(m)raf=requestAnimationFrame(loop);else{raf=0;last=0}};
+  const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(loop)}};
+  const cls=(add,rem=[])=>{van.classList.remove(...rem);van.classList.add(...add)};
+  const phase=p=>{state=p;if(p==='idle'){delete btn.dataset.phase;btn.removeAttribute('aria-busy')}else{btn.dataset.phase=p;btn.setAttribute('aria-busy',p==='running')}};
+  const reset=()=>{cls([],['is-driving','is-braking','is-launching']);aboard=false;vx.set(OFFL);sh.set(1);pt.set(0);bob.set(0);px.set(P+39);py.set(Y0);draw()};
+  const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+  const leave=()=>{if(left)return;left=true;toForm();timers.push(setTimeout(()=>{reset();phase('idle')},1600))};
+  const score=[
+    [80,()=>py.to(RY,300,DROP)],
+    [260,()=>{cls(['is-driving']);vx.to(P,880,BRAKE)}],
+    [940,()=>cls(['is-braking'])],
+    [1140,()=>pt.to(1.8,150,OUT)],
+    [1300,()=>{cls([],['is-driving','is-braking']);pt.to(0,360,SETTLE)}],
+    [1380,()=>sh.to(0,300,UP)],
+    [1810,()=>{px.to(P+43,210,LIN);py.to(17.5,210,RISE)}],
+    [2020,()=>{px.to(P+46,160,LIN);py.to(FLOOR,160,FALL)}],
+    [2180,()=>{aboard=true;bob.to(1.5,90,OUT)}],
+    [2270,()=>bob.to(0,320,SETTLE)],
+    [2420,()=>sh.to(1,280,DOWN)],
+    [2760,()=>pt.to(-2,160,OUT)],
+    [2920,()=>{cls(['is-driving','is-launching']);vx.to(W+20,760,LAUNCH);pt.to(.5,340,SETTLE)}],
+    [3260,()=>pt.to(0,300,OUT)],
+    [3700,()=>{cls([],['is-driving','is-launching']);phase('done');live.textContent='Listo. Te llevamos al formulario para cotizar.'}],
+    [4300,leave]];
+  btn.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
+    if(state!=='idle'){if(!left){stop();phase('done');leave()}return}
+    left=false;fit();reset();phase('running');live.textContent='Preparando tu cotización…';
+    timers=score.map(([at,f])=>setTimeout(()=>{f();kick()},at*K))});
+});
+}
 
 /* the Vigilux card: black glass with the business card on both faces. On its own it sways and turns over now and then
    so the back (contacts and QR) gets seen; hovering, tapping or typing hands control to the visitor. It leans toward
